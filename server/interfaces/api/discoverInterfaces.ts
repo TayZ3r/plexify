@@ -17,3 +17,20 @@ export interface WatchlistResponse {
   totalResults: number;
   results: WatchlistItem[];
 }
+
+export interface SpotlightItem {
+  id: number;
+  mediaType: 'movie' | 'tv';
+  title: string;
+  year?: string;
+  genres: string[];
+  posterPath?: string;
+  backdropPath?: string;
+  voteAverage: number;
+  voteCount: number;
+  trending: boolean;
+}
+
+export interface SpotlightResponse {
+  results: SpotlightItem[];
+}

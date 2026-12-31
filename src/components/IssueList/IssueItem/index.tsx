@@ -52,7 +52,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
   if (!title && !error) {
     return (
       <div
-        className="h-64 w-full animate-pulse rounded-xl bg-gray-800 xl:h-28"
+        className="h-64 w-full animate-pulse rounded-lg bg-gray-800 xl:h-32"
         ref={ref}
       />
     );
@@ -76,8 +76,8 @@ const IssueItem = ({ issue }: IssueItemProps) => {
             seasonCount: issue.problemSeason ? 1 : 0,
           })}
         </span>
-        <span className="mr-4 uppercase">
-          <Badge>
+        <span className="mr-4">
+          <Badge badgeType="light">
             {issue.problemSeason > 0
               ? issue.problemSeason
               : intl.formatMessage(globalMessages.all)}
@@ -94,8 +94,8 @@ const IssueItem = ({ issue }: IssueItemProps) => {
               episodeCount: issue.problemEpisode ? 1 : 0,
             })}
           </span>
-          <span className="uppercase">
-            <Badge>
+          <span>
+            <Badge badgeType="light">
               {issue.problemEpisode > 0
                 ? issue.problemEpisode
                 : intl.formatMessage(globalMessages.all)}
@@ -107,9 +107,9 @@ const IssueItem = ({ issue }: IssueItemProps) => {
   }
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:h-28 xl:flex-row">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-lg bg-gray-800 py-4 text-gray-300 xl:min-h-[8rem] xl:flex-row xl:items-center">
       {title.backdropPath && (
-        <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
+        <div className="absolute inset-0 z-0 w-full bg-cover bg-center opacity-60 xl:w-1/2">
           <CachedImage
             src={`https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${title.backdropPath}`}
             alt=""
@@ -120,7 +120,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
             className="absolute inset-0"
             style={{
               backgroundImage:
-                'linear-gradient(90deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 1) 100%)',
+                'linear-gradient(90deg, rgba(33, 33, 40, 0.8) 0%, rgba(33, 33, 40, 1) 100%)',
             }}
           />
         </div>
@@ -134,7 +134,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
                 : `/tv/${issue.media.tmdbId}`
             }
           >
-            <a className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105">
+            <a className="relative h-auto w-16 flex-shrink-0 overflow-hidden rounded">
               <CachedImage
                 src={
                   title.posterPath
@@ -149,8 +149,8 @@ const IssueItem = ({ issue }: IssueItemProps) => {
               />
             </a>
           </Link>
-          <div className="flex flex-col justify-center overflow-hidden pl-2 xl:pl-4">
-            <div className="pt-0.5 text-xs text-white sm:pt-1">
+          <div className="flex flex-col justify-center overflow-hidden pl-4">
+            <div className="pt-0.5 text-sm text-gray-300 sm:pt-1">
               {(isMovie(title) ? title.releaseDate : title.firstAirDate)?.slice(
                 0,
                 4
@@ -176,7 +176,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
             )}
           </div>
         </div>
-        <div className="z-10 mt-4 ml-4 flex w-full flex-col justify-center overflow-hidden pr-4 text-sm sm:ml-2 sm:mt-0 xl:flex-1 xl:pr-0">
+        <div className="z-10 mt-4 ml-4 flex w-full flex-col justify-center overflow-hidden pr-4 text-sm max-sm:mt-3 sm:ml-2 sm:mt-0 xl:flex-1 xl:pr-0">
           <div className="card-field">
             <span className="card-field-name">
               {intl.formatMessage(messages.issuestatus)}
@@ -257,10 +257,10 @@ const IssueItem = ({ issue }: IssueItemProps) => {
           </div>
         </div>
       </div>
-      <div className="z-10 mt-4 flex w-full flex-col justify-center pl-4 pr-4 xl:mt-0 xl:w-96 xl:items-end xl:pl-0">
+      <div className="z-10 mt-4 flex w-full flex-col justify-center pl-4 pr-4 xl:mt-0 xl:w-80 xl:items-end xl:pr-5 xl:pl-0">
         <span className="w-full">
           <Link href={`/issues/${issue.id}`} passHref>
-            <Button as="a" className="w-full" buttonType="primary">
+            <Button as="a" className="w-full" buttonType="default">
               <EyeIcon />
               <span>{intl.formatMessage(messages.viewissue)}</span>
             </Button>

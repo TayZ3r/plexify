@@ -129,10 +129,12 @@ const UserSettings = ({ children }: UserSettingsProps) => {
         ]}
       />
       <ProfileHeader user={user} isSettingsPage />
-      <div className="mt-6">
-        <SettingsTabs settingsRoutes={settingsRoutes} />
+      <div className="mt-8 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-14">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <SettingsTabs settingsRoutes={settingsRoutes} />
+        </div>
+        <div className="mt-8 min-w-0 text-white lg:mt-0">{children}</div>
       </div>
-      <div className="mt-10 text-white">{children}</div>
     </>
   );
 };

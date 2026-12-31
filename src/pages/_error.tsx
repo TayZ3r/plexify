@@ -36,7 +36,7 @@ const Error: NextPage<ErrorProps> = ({ statusCode }) => {
   return (
     <div className="error-message">
       <PageTitle title={getErrorMessage(statusCode)} />
-      <div className="text-4xl">
+      <div className="text-3xl font-bold text-white sm:text-4xl">
         {statusCode
           ? intl.formatMessage(messages.errormessagewithcode, {
               statusCode,
@@ -45,7 +45,7 @@ const Error: NextPage<ErrorProps> = ({ statusCode }) => {
           : getErrorMessage(statusCode)}
       </div>
       <Link href="/">
-        <a className="mt-2 flex">
+        <a className="mt-4 flex hover:text-white">
           {intl.formatMessage(messages.returnHome)}
           <ArrowRightCircleIcon className="ml-2 h-6 w-6" />
         </a>

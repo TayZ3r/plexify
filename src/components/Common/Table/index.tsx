@@ -5,9 +5,7 @@ type TBodyProps = {
 };
 
 const TBody = ({ children }: TBodyProps) => {
-  return (
-    <tbody className="divide-y divide-gray-700 bg-gray-800">{children}</tbody>
-  );
+  return <tbody className="divide-y divide-gray-700">{children}</tbody>;
 };
 
 const TH = ({
@@ -16,7 +14,7 @@ const TH = ({
   ...props
 }: React.ComponentPropsWithoutRef<'th'>) => {
   const style = [
-    'px-4 py-3 bg-gray-500 text-left text-xs leading-4 font-medium text-gray-200 uppercase tracking-wider truncate',
+    'px-4 py-3 border-b border-gray-600 text-left text-sm leading-4 font-medium text-gray-400 truncate',
   ];
 
   if (className) {
@@ -77,10 +75,10 @@ type TableProps = {
 
 const Table = ({ children }: TableProps) => {
   return (
-    <div className="flex flex-col">
+    <div className="table-stack flex flex-col">
       <div className="my-2 -mx-4 overflow-x-auto md:mx-0 lg:mx-0">
         <div className="inline-block min-w-full py-2 align-middle">
-          <div className="overflow-hidden rounded-lg shadow md:mx-0 lg:mx-0">
+          <div className="overflow-hidden">
             <table className="min-w-full">{children}</table>
           </div>
         </div>

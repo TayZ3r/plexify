@@ -3,7 +3,7 @@ import PersonCard from '@app/components/PersonCard';
 import Slider from '@app/components/Slider';
 import TitleCard from '@app/components/TitleCard';
 import useSettings from '@app/hooks/useSettings';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/outline';
+import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { MediaStatus } from '@server/constants/media';
 import type {
   MovieResult,
@@ -149,9 +149,9 @@ const MediaSlider = ({
       <div className="slider-header">
         {linkUrl ? (
           <Link href={linkUrl}>
-            <a className="slider-title min-w-0 pr-16">
+            <a className="slider-title min-w-0 sm:pr-16">
               <span className="truncate">{title}</span>
-              <ArrowRightCircleIcon />
+              <ChevronRightIcon />
             </a>
           </Link>
         ) : (

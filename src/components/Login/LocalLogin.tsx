@@ -118,9 +118,9 @@ const LocalLogin = ({ revalidate }: LocalLoginProps) => {
                   </div>
                 )}
               </div>
-              <div className="mt-8 border-t border-gray-700 pt-5">
+              <div className="mt-6">
                 <div className="flex flex-row-reverse justify-between">
-                  <span className="inline-flex rounded-md shadow-sm">
+                  <span className="inline-flex">
                     <Button
                       buttonType="primary"
                       type="submit"
@@ -136,7 +136,7 @@ const LocalLogin = ({ revalidate }: LocalLoginProps) => {
                     </Button>
                   </span>
                   {passwordResetEnabled && (
-                    <span className="inline-flex rounded-md shadow-sm">
+                    <span className="inline-flex">
                       <Link href="/resetpassword" passHref>
                         <Button as="a" buttonType="ghost">
                           <LifebuoyIcon />

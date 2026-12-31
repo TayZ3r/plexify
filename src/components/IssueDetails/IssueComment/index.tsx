@@ -88,7 +88,7 @@ const IssueComment = ({
           <img
             src={comment.user.avatar}
             alt=""
-            className="h-10 w-10 scale-100 transform-gpu rounded-full object-cover ring-1 ring-gray-500 transition duration-300 hover:scale-105"
+            className="h-10 w-10 rounded-full object-cover"
           />
         </a>
       </Link>
@@ -123,7 +123,7 @@ const IssueComment = ({
                   >
                     <Menu.Items
                       static
-                      className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-gray-700 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                      className="panel absolute right-0 mt-2 w-56 origin-top-right shadow-2xl focus:outline-none"
                     >
                       <div className="py-1">
                         {isActiveUser && (

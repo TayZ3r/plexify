@@ -1,5 +1,5 @@
 import Spinner from '@app/assets/spinner.svg';
-import { CheckCircleIcon } from '@heroicons/react/20/solid';
+import { CheckIcon } from '@heroicons/react/20/solid';
 import {
   BellIcon,
   ClockIcon,
@@ -23,40 +23,30 @@ const StatusBadgeMini = ({
   shrink = false,
 }: StatusBadgeMiniProps) => {
   const badgeStyle = [
-    `rounded-full bg-opacity-80 shadow-md ${
-      shrink ? 'w-4 sm:w-5 border p-0' : 'w-5 ring-1 p-0.5'
-    }`,
+    `rounded-full shadow-md ${shrink ? 'w-5 p-0.5' : 'w-5 p-0.5'}`,
   ];
 
   let indicatorIcon: React.ReactNode;
 
   switch (status) {
     case MediaStatus.PROCESSING:
-      badgeStyle.push(
-        'bg-indigo-500 border-indigo-400 ring-indigo-400 text-indigo-100'
-      );
+      badgeStyle.push('bg-indigo-600 text-white');
       indicatorIcon = <ClockIcon />;
       break;
     case MediaStatus.AVAILABLE:
-      badgeStyle.push(
-        'bg-green-500 border-green-400 ring-green-400 text-green-100'
-      );
-      indicatorIcon = <CheckCircleIcon />;
+      badgeStyle.push('bg-green-600 text-white');
+      indicatorIcon = <CheckIcon />;
       break;
     case MediaStatus.PENDING:
-      badgeStyle.push(
-        'bg-yellow-500 border-yellow-400 ring-yellow-400 text-yellow-100'
-      );
+      badgeStyle.push('bg-yellow-400 text-gray-900');
       indicatorIcon = <BellIcon />;
       break;
     case MediaStatus.PARTIALLY_AVAILABLE:
-      badgeStyle.push(
-        'bg-green-500 border-green-400 ring-green-400 text-green-100'
-      );
+      badgeStyle.push('bg-green-600 text-white');
       indicatorIcon = <MinusSmallIcon />;
       break;
     case MediaStatus.DELETED:
-      badgeStyle.push('bg-red-500 border-red-400 ring-red-400 text-red-100');
+      badgeStyle.push('bg-red-600 text-white');
       indicatorIcon = <TrashIcon />;
       break;
   }

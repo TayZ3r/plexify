@@ -47,10 +47,10 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
       >
         <div
           className={`relative w-36 transform-gpu cursor-pointer
-         overflow-hidden rounded-xl text-white shadow-lg ring-1 transition duration-150 ease-in-out sm:w-36 md:w-44 ${
+         overflow-hidden rounded-md text-white ring-1 transition duration-200 sm:w-36 md:w-44 ${
            isHovered
-             ? 'scale-105 bg-gray-600 ring-gray-500'
-             : 'scale-100 bg-gray-800 ring-gray-700'
+             ? 'bg-gray-700 ring-gray-400'
+             : 'bg-gray-800 ring-transparent'
          }`}
         >
           <div style={{ paddingBottom: '150%' }}>
@@ -61,7 +61,7 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
                     <img
                       src={`//image.tmdb.org/t/p/w300_and_h450_face${posters[0]}`}
                       alt=""
-                      className="w-full rounded-md"
+                      className="w-full rounded"
                     />
                   </div>
                 )}
@@ -70,7 +70,7 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
                     <img
                       src={`//image.tmdb.org/t/p/w300_and_h450_face${posters[1]}`}
                       alt=""
-                      className="w-full rounded-md"
+                      className="w-full rounded"
                     />
                   </div>
                 )}
@@ -79,7 +79,7 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
                     <img
                       src={`//image.tmdb.org/t/p/w300_and_h450_face${posters[2]}`}
                       alt=""
-                      className="w-full rounded-md"
+                      className="w-full rounded"
                     />
                   </div>
                 )}
@@ -88,14 +88,14 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
                     <img
                       src={`//image.tmdb.org/t/p/w300_and_h450_face${posters[3]}`}
                       alt=""
-                      className="w-full rounded-md"
+                      className="w-full rounded"
                     />
                   </div>
                 )}
               </div>
               <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
-                <ArrowRightCircleIcon className="w-14" />
-                <div className="mt-2 font-extrabold">
+                <ArrowRightCircleIcon className="w-10" />
+                <div className="mt-2 font-semibold">
                   {intl.formatMessage(messages.seemore)}
                 </div>
               </div>

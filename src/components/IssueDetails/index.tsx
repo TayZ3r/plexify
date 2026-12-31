@@ -211,13 +211,7 @@ const IssueDetails = () => {
             objectFit="cover"
             priority
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
-            }}
-          />
+          <div className="absolute inset-0" />
         </div>
       )}
       <div className="media-header">
@@ -273,7 +267,7 @@ const IssueDetails = () => {
                 >
                   <a className="group ml-1 inline-flex h-full items-center xl:ml-1.5">
                     <img
-                      className="mr-0.5 h-5 w-5 scale-100 transform-gpu rounded-full object-cover transition duration-300 group-hover:scale-105 xl:mr-1 xl:h-6 xl:w-6"
+                      className="mr-0.5 h-5 w-5 rounded-full object-cover xl:mr-1 xl:h-6 xl:w-6"
                       src={issueData.createdBy.avatar}
                       alt=""
                     />
@@ -298,7 +292,7 @@ const IssueDetails = () => {
         </div>
       </div>
       <div className="relative z-10 mt-6 flex text-gray-300">
-        <div className="flex-1 lg:pr-4">
+        <div className="min-w-0 flex-1 lg:pr-4">
           <IssueDescription
             description={firstComment.message}
             belongsToUser={belongsToUser}

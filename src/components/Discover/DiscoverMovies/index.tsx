@@ -75,15 +75,15 @@ const DiscoverMovies = () => {
       <PageTitle title={title} />
       <div className="mb-4 flex flex-col justify-between lg:flex-row lg:items-end">
         <Header>{title}</Header>
-        <div className="mt-2 flex flex-grow flex-col sm:flex-row lg:flex-grow-0">
-          <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
-              <BarsArrowDownIcon className="h-6 w-6" />
+        <div className="mt-2 flex flex-grow gap-2 sm:gap-0 lg:flex-grow-0">
+          <div className="flex min-w-0 flex-1 sm:mr-2 lg:flex-none">
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-gray-100 max-sm:hidden sm:text-sm">
+              <BarsArrowDownIcon className="h-5 w-5" />
             </span>
             <select
               id="sortBy"
               name="sortBy"
-              className="rounded-r-only"
+              className="rounded-r-only max-sm:!rounded-md"
               value={preparedFilters.sortBy}
               onChange={(e) => updateQueryParams('sortBy', e.target.value)}
             >
@@ -119,7 +119,7 @@ const DiscoverMovies = () => {
             onClose={() => setShowFilters(false)}
             show={showFilters}
           />
-          <div className="mb-2 flex flex-grow sm:mb-0 lg:flex-grow-0">
+          <div className="flex min-w-0 flex-1 lg:flex-none">
             <Button onClick={() => setShowFilters(true)} className="w-full">
               <FunnelIcon />
               <span>

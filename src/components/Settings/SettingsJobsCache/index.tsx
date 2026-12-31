@@ -392,7 +392,7 @@ const SettingsJobs = () => {
           <Table.TBody>
             {data?.map((job) => (
               <tr key={`job-list-${job.id}`}>
-                <Table.TD>
+                <Table.TD className="table-title">
                   <div className="flex items-center text-sm leading-5 text-white">
                     <span>
                       {intl.formatMessage(
@@ -402,17 +402,18 @@ const SettingsJobs = () => {
                     {job.running && <Spinner className="ml-2 h-5 w-5" />}
                   </div>
                 </Table.TD>
-                <Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.jobtype)}>
                   <Badge
                     badgeType={job.type === 'process' ? 'primary' : 'warning'}
-                    className="uppercase"
                   >
                     {job.type === 'process'
                       ? intl.formatMessage(messages.process)
                       : intl.formatMessage(messages.command)}
                   </Badge>
                 </Table.TD>
-                <Table.TD>
+                <Table.TD
+                  data-label={intl.formatMessage(messages.nextexecution)}
+                >
                   <div className="text-sm leading-5 text-white">
                     <FormattedRelativeTime
                       value={Math.floor(
@@ -425,11 +426,11 @@ const SettingsJobs = () => {
                     />
                   </div>
                 </Table.TD>
-                <Table.TD alignText="right">
+                <Table.TD alignText="right" className="table-actions">
                   {job.interval !== 'fixed' && (
                     <Button
                       className="mr-2"
-                      buttonType="warning"
+                      buttonType="default"
                       onClick={() => dispatch({ type: 'open', job })}
                     >
                       <PencilIcon />
@@ -475,13 +476,23 @@ const SettingsJobs = () => {
           <Table.TBody>
             {cacheData?.apiCaches.map((cache) => (
               <tr key={`cache-list-${cache.id}`}>
-                <Table.TD>{cache.name}</Table.TD>
-                <Table.TD>{intl.formatNumber(cache.stats.hits)}</Table.TD>
-                <Table.TD>{intl.formatNumber(cache.stats.misses)}</Table.TD>
-                <Table.TD>{intl.formatNumber(cache.stats.keys)}</Table.TD>
-                <Table.TD>{formatBytes(cache.stats.ksize)}</Table.TD>
-                <Table.TD>{formatBytes(cache.stats.vsize)}</Table.TD>
-                <Table.TD alignText="right">
+                <Table.TD className="table-title">{cache.name}</Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.cachehits)}>
+                  {intl.formatNumber(cache.stats.hits)}
+                </Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.cachemisses)}>
+                  {intl.formatNumber(cache.stats.misses)}
+                </Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.cachekeys)}>
+                  {intl.formatNumber(cache.stats.keys)}
+                </Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.cacheksize)}>
+                  {formatBytes(cache.stats.ksize)}
+                </Table.TD>
+                <Table.TD data-label={intl.formatMessage(messages.cachevsize)}>
+                  {formatBytes(cache.stats.vsize)}
+                </Table.TD>
+                <Table.TD alignText="right" className="table-actions">
                   <Button buttonType="danger" onClick={() => flushCache(cache)}>
                     <TrashIcon />
                     <span>{intl.formatMessage(messages.flushcache)}</span>
@@ -516,11 +527,17 @@ const SettingsJobs = () => {
           </thead>
           <Table.TBody>
             <tr>
-              <Table.TD>The Movie Database (tmdb)</Table.TD>
-              <Table.TD>
+              <Table.TD className="table-title">
+                The Movie Database (tmdb)
+              </Table.TD>
+              <Table.TD
+                data-label={intl.formatMessage(messages.imagecachecount)}
+              >
                 {intl.formatNumber(cacheData?.imageCache.tmdb.imageCount ?? 0)}
               </Table.TD>
-              <Table.TD>
+              <Table.TD
+                data-label={intl.formatMessage(messages.imagecachesize)}
+              >
                 {formatBytes(cacheData?.imageCache.tmdb.size ?? 0)}
               </Table.TD>
             </tr>

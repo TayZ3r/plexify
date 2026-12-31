@@ -149,30 +149,40 @@ const Slider = ({
 
   return (
     <div className="relative" data-testid="media-slider">
-      <div className="absolute right-0 -mt-10 flex text-gray-400">
+      <div className="absolute right-0 -mt-12 hidden text-gray-300 sm:flex">
         <button
-          className={`${
-            scrollPos.isStart ? 'text-gray-800' : 'hover:text-white'
+          className={`rounded-md p-2 transition-colors ${
+            scrollPos.isStart
+              ? 'text-gray-700'
+              : 'hover:bg-gray-800 hover:text-white'
           }`}
           onClick={() => slide(Direction.LEFT)}
           disabled={scrollPos.isStart}
           type="button"
         >
-          <ChevronLeftIcon className="h-6 w-6" />
+          <ChevronLeftIcon className="h-5 w-5" />
         </button>
         <button
-          className={`${
-            scrollPos.isEnd ? 'text-gray-800' : 'hover:text-white'
+          className={`rounded-md p-2 transition-colors ${
+            scrollPos.isEnd
+              ? 'text-gray-700'
+              : 'hover:bg-gray-800 hover:text-white'
           }`}
           onClick={() => slide(Direction.RIGHT)}
           disabled={scrollPos.isEnd}
           type="button"
         >
-          <ChevronRightIcon className="h-6 w-6" />
+          <ChevronRightIcon className="h-5 w-5" />
         </button>
       </div>
       <div
-        className="hide-scrollbar relative -my-2 -ml-4 -mr-4 overflow-y-auto overflow-x-scroll overscroll-x-contain whitespace-nowrap px-2 py-2"
+        className="slider-track hide-scrollbar relative -my-2 overflow-y-auto overflow-x-scroll overscroll-x-contain whitespace-nowrap py-2"
+        style={{
+          marginLeft: 'calc(var(--gutter) * -1)',
+          marginRight: 'calc(var(--gutter) * -1)',
+          paddingLeft: 'calc(var(--gutter) - 0.5rem)',
+          paddingRight: 'calc(var(--gutter) - 0.5rem)',
+        }}
         ref={containerRef}
         onScroll={onScroll}
       >

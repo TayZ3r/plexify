@@ -1,5 +1,6 @@
 import MiniQuotaDisplay from '@app/components/Layout/UserDropdown/MiniQuotaDisplay';
-import { useUser } from '@app/hooks/useUser';
+import VersionStatus from '@app/components/Layout/VersionStatus';
+import { Permission, useUser } from '@app/hooks/useUser';
 import { Menu, Transition } from '@headlessui/react';
 import {
   ArrowRightOnRectangleIcon,
@@ -36,7 +37,7 @@ ForwardedLink.displayName = 'ForwardedLink';
 
 const UserDropdown = () => {
   const intl = useIntl();
-  const { user, revalidate } = useUser();
+  const { user, revalidate, hasPermission } = useUser();
 
   const logout = async () => {
     const response = await axios.post('/api/v1/auth/logout');
@@ -50,11 +51,11 @@ const UserDropdown = () => {
     <Menu as="div" className="relative ml-3">
       <div>
         <Menu.Button
-          className="flex max-w-xs items-center rounded-full text-sm ring-1 ring-gray-700 hover:ring-gray-500 focus:outline-none focus:ring-gray-500"
+          className="flex max-w-xs items-center rounded-full text-sm ring-2 ring-transparent transition hover:ring-gray-500"
           data-testid="user-menu"
         >
           <img
-            className="h-8 w-8 rounded-full object-cover sm:h-10 sm:w-10"
+            className="h-9 w-9 rounded-full object-cover"
             src={user?.avatar}
             alt=""
           />
@@ -70,8 +71,8 @@ const UserDropdown = () => {
         leaveTo="opacity-0 scale-95"
         appear
       >
-        <Menu.Items className="absolute right-0 mt-2 w-72 origin-top-right rounded-md shadow-lg">
-          <div className="divide-y divide-gray-700 rounded-md bg-gray-800 bg-opacity-80 ring-1 ring-gray-700 backdrop-blur">
+        <Menu.Items className="absolute right-0 mt-2 w-72 origin-top-right shadow-2xl focus:outline-none">
+          <div className="panel divide-y divide-gray-700">
             <div className="flex flex-col space-y-4 px-4 py-4">
               <div className="flex items-center space-x-2">
                 <img
@@ -80,7 +81,7 @@ const UserDropdown = () => {
                   alt=""
                 />
                 <div className="flex min-w-0 flex-col">
-                  <span className="truncate text-xl font-semibold text-gray-200">
+                  <span className="truncate text-base font-semibold text-white">
                     {user?.displayName}
                   </span>
                   <span className="truncate text-sm text-gray-400">
@@ -95,14 +96,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <ForwardedLink
                     href={`/profile`}
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center rounded-md px-3 py-2.5 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
+                      active ? 'bg-gray-700 text-white' : ''
                     }`}
                     data-testid="user-menu-profile"
                   >
-                    <UserIcon className="mr-2 inline h-5 w-5" />
+                    <UserIcon className="mr-3 inline h-5 w-5 text-gray-400" />
                     <span>{intl.formatMessage(messages.myprofile)}</span>
                   </ForwardedLink>
                 )}
@@ -111,14 +110,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <ForwardedLink
                     href={`/users/${user?.id}/requests?filter=all`}
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center rounded-md px-3 py-2.5 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
+                      active ? 'bg-gray-700 text-white' : ''
                     }`}
                     data-testid="user-menu-settings"
                   >
-                    <ClockIcon className="mr-2 inline h-5 w-5" />
+                    <ClockIcon className="mr-3 inline h-5 w-5 text-gray-400" />
                     <span>{intl.formatMessage(messages.requests)}</span>
                   </ForwardedLink>
                 )}
@@ -127,14 +124,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <ForwardedLink
                     href={`/profile/settings`}
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center rounded-md px-3 py-2.5 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
+                      active ? 'bg-gray-700 text-white' : ''
                     }`}
                     data-testid="user-menu-settings"
                   >
-                    <CogIcon className="mr-2 inline h-5 w-5" />
+                    <CogIcon className="mr-3 inline h-5 w-5 text-gray-400" />
                     <span>{intl.formatMessage(messages.settings)}</span>
                   </ForwardedLink>
                 )}
@@ -143,19 +138,22 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <a
                     href="#"
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center rounded-md px-3 py-2.5 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
+                      active ? 'bg-gray-700 text-white' : ''
                     }`}
                     onClick={() => logout()}
                   >
-                    <ArrowRightOnRectangleIcon className="mr-2 inline h-5 w-5" />
+                    <ArrowRightOnRectangleIcon className="mr-3 inline h-5 w-5 text-gray-400" />
                     <span>{intl.formatMessage(messages.signout)}</span>
                   </a>
                 )}
               </Menu.Item>
             </div>
+            {hasPermission(Permission.ADMIN) && (
+              <div className="p-1">
+                <VersionStatus />
+              </div>
+            )}
           </div>
         </Menu.Items>
       </Transition>

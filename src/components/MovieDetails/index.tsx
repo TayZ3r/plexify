@@ -32,6 +32,7 @@ import { sortCrewPriority } from '@app/utils/creditHelpers';
 import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
 import {
   ArrowRightCircleIcon,
+  ChevronRightIcon,
   CloudIcon,
   CogIcon,
   ExclamationTriangleIcon,
@@ -221,7 +222,9 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
   const certification = releases?.find((r) => r.certification)?.certification;
   if (certification) {
     movieAttributes.push(
-      <span className="rounded-md border p-0.5 py-0">{certification}</span>
+      <span className="rounded border border-gray-400 px-1.5 text-sm">
+        {certification}
+      </span>
     );
   }
 
@@ -270,13 +273,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
             objectFit="cover"
             priority
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
-            }}
-          />
+          <div className="absolute inset-0" />
         </div>
       )}
       <PageTitle title={data.title} />
@@ -367,7 +364,6 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                 .reduce((prev, curr) => (
                   <>
                     {prev}
-                    <span>|</span>
                     {curr}
                   </>
                 ))}
@@ -415,7 +411,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                 <Button
                   buttonType="warning"
                   onClick={() => setShowIssueModal(true)}
-                  className="ml-2 first:ml-0"
+                  className="media-action-icon ml-2 first:ml-0"
                 >
                   <ExclamationTriangleIcon />
                 </Button>
@@ -426,7 +422,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
               <Button
                 buttonType="ghost"
                 onClick={() => setShowManager(true)}
-                className="relative ml-2 first:ml-0"
+                className="media-action-icon relative ml-2 first:ml-0"
               >
                 <CogIcon className="!mr-0" />
                 {hasPermission(
@@ -501,7 +497,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
             <div className="mb-6">
               <Link href={`/collection/${data.collection.id}`}>
                 <a>
-                  <div className="group relative z-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-lg bg-gray-800 bg-cover bg-center shadow-md ring-1 ring-gray-700 transition duration-300 hover:scale-105 hover:ring-gray-500">
+                  <div className="group relative z-0 cursor-pointer overflow-hidden rounded-lg bg-gray-800 bg-cover bg-center ring-1 ring-transparent transition duration-200 hover:ring-gray-400">
                     <div className="absolute inset-0 z-0">
                       <CachedImage
                         src={`https://image.tmdb.org/t/p/w1440_and_h320_multi_faces/${data.collection.backdropPath}`}
@@ -513,11 +509,11 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                         className="absolute inset-0"
                         style={{
                           backgroundImage:
-                            'linear-gradient(180deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 0.80) 100%)',
+                            'linear-gradient(180deg, rgba(33, 33, 40, 0.47) 0%, rgba(33, 33, 40, 0.80) 100%)',
                         }}
                       />
                     </div>
-                    <div className="relative z-10 flex h-full items-center justify-between p-4 text-gray-200 transition duration-300 group-hover:text-white">
+                    <div className="relative z-10 flex h-full items-center justify-between p-4 font-semibold text-gray-100 transition group-hover:text-white">
                       <div>{data.collection.name}</div>
                       <Button buttonSize="sm">
                         {intl.formatMessage(globalMessages.view)}
@@ -847,7 +843,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
             <Link href="/movie/[movieId]/cast" as={`/movie/${data.id}/cast`}>
               <a className="slider-title">
                 <span>{intl.formatMessage(messages.cast)}</span>
-                <ArrowRightCircleIcon />
+                <ChevronRightIcon />
               </a>
             </Link>
           </div>

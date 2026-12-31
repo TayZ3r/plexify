@@ -1,4 +1,3 @@
-import Badge from '@app/components/Common/Badge';
 import { menuMessages } from '@app/components/Layout/Sidebar';
 import useClickOutside from '@app/hooks/useClickOutside';
 import { Permission, useUser } from '@app/hooks/useUser';
@@ -26,7 +25,11 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { cloneElement, useEffect, useRef, useState } from 'react';
-import { useIntl } from 'react-intl';
+import { defineMessages, useIntl } from 'react-intl';
+
+const messages = defineMessages({
+  more: 'More',
+});
 
 interface MobileMenuProps {
   pendingRequestsCount: number;
@@ -58,13 +61,15 @@ const MobileMenu = ({
   const [isOpen, setIsOpen] = useState(false);
   const { hasPermission } = useUser();
   const router = useRouter();
-  useClickOutside(ref, () => {
-    setTimeout(() => {
-      if (isOpen) {
-        setIsOpen(false);
-      }
-    }, 150);
-  });
+  useClickOutside(ref, () => setIsOpen(false));
+
+  useEffect(() => {
+    const close = () => setIsOpen(false);
+
+    router.events.on('routeChangeStart', close);
+
+    return () => router.events.off('routeChangeStart', close);
+  }, [router.events]);
 
   const toggle = () => setIsOpen(!isOpen);
 
@@ -153,122 +158,144 @@ const MobileMenu = ({
     openIssuesCount,
   ]);
 
+  // Five links fit in the bar. Beyond that, the last slot opens the others.
+  const tabCount = filteredLinks.length > 5 ? 4 : 5;
+  const tabs = filteredLinks.slice(0, tabCount);
+  const otherLinks = filteredLinks.slice(tabCount);
+  const isOtherActive = otherLinks.some((link) =>
+    router.pathname.match(link.activeRegExp)
+  );
+
+  const getCount = (href: string) => {
+    if (href === '/requests' && hasPermission(Permission.MANAGE_REQUESTS)) {
+      return pendingRequestsCount;
+    }
+
+    if (href === '/issues' && hasPermission(Permission.MANAGE_ISSUES)) {
+      return openIssuesCount;
+    }
+
+    return 0;
+  };
+
+  const otherCount = otherLinks.reduce(
+    (total, link) => total + getCount(link.href),
+    0
+  );
+
+  const renderTab = (
+    icon: JSX.Element,
+    label: React.ReactNode,
+    isActive: boolean,
+    count: number
+  ) => (
+    <>
+      <span className="tab-icon">
+        {cloneElement(icon, { className: 'h-6 w-6' })}
+        {count > 0 && (
+          <span className="count-pill absolute -top-1 right-1.5 !h-[1.125rem] !min-w-[1.125rem] !px-1 !text-[11px]">
+            {count > 99 ? '99+' : count}
+          </span>
+        )}
+      </span>
+      <span className={isActive ? 'font-semibold' : 'font-medium'}>
+        {label}
+      </span>
+    </>
+  );
+
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50">
+    <div ref={ref}>
       <Transition
         show={isOpen}
         as="div"
-        ref={ref}
-        enter="transition duration-500"
-        enterFrom="opacity-0 translate-y-0"
-        enterTo="opacity-100 -translate-y-full"
-        leave="transition duration-500"
-        leaveFrom="opacity-100 -translate-y-full"
-        leaveTo="opacity-0 translate-y-0"
-        className="absolute top-0 left-0 right-0 flex w-full -translate-y-full flex-col space-y-6 border-t border-gray-600 bg-gray-900 bg-opacity-90 px-6 py-6 font-semibold text-gray-100 backdrop-blur"
-      >
-        {filteredLinks.map((link) => {
-          const isActive = router.pathname.match(link.activeRegExp);
-          return (
-            <Link key={`mobile-menu-link-${link.href}`} href={link.href}>
-              <a
-                className={`flex items-center ${
-                  isActive ? 'text-indigo-500' : ''
-                }`}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    setIsOpen(false);
-                  }
-                }}
-                onClick={() => setIsOpen(false)}
-                role="button"
-                tabIndex={0}
-              >
-                {cloneElement(isActive ? link.svgIconSelected : link.svgIcon, {
-                  className: 'h-5 w-5',
-                })}
-                <span className="ml-2">{link.content}</span>
-                {link.href === '/requests' &&
-                  pendingRequestsCount > 0 &&
-                  hasPermission(Permission.MANAGE_REQUESTS) && (
-                    <div className="ml-auto flex">
-                      <Badge className="rounded-md border-indigo-500 bg-gradient-to-br from-indigo-600 to-purple-600">
-                        {pendingRequestsCount}
-                      </Badge>
-                    </div>
+        enter="transition-opacity duration-200"
+        enterFrom="opacity-0"
+        enterTo="opacity-100"
+        leave="transition-opacity duration-200"
+        leaveFrom="opacity-100"
+        leaveTo="opacity-0"
+        className="fixed inset-0 z-40 bg-black bg-opacity-60"
+        onClick={() => setIsOpen(false)}
+      />
+      <div className="fixed bottom-0 left-0 right-0 z-50">
+        <Transition
+          show={isOpen}
+          as="div"
+          enter="transition duration-200 ease-out"
+          enterFrom="opacity-0 translate-y-4"
+          enterTo="opacity-100 translate-y-0"
+          leave="transition duration-150 ease-in"
+          leaveFrom="opacity-100 translate-y-0"
+          leaveTo="opacity-0 translate-y-4"
+          className="panel absolute bottom-full left-3 right-3 mb-3 p-2 shadow-2xl"
+        >
+          {otherLinks.map((link) => {
+            const isActive = !!router.pathname.match(link.activeRegExp);
+            const count = getCount(link.href);
+
+            return (
+              <Link key={`mobile-menu-link-${link.href}`} href={link.href}>
+                <a
+                  className={`flex h-14 items-center rounded-lg px-4 text-base active:bg-gray-700 ${
+                    isActive
+                      ? 'bg-gray-700 font-semibold text-white'
+                      : 'font-medium text-gray-200'
+                  }`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {cloneElement(
+                    isActive ? link.svgIconSelected : link.svgIcon,
+                    {
+                      className: 'mr-4 h-6 w-6',
+                    }
                   )}
-                {link.href === '/issues' &&
-                  openIssuesCount > 0 &&
-                  hasPermission(Permission.MANAGE_ISSUES) && (
-                    <div className="ml-auto flex">
-                      <Badge className="rounded-md border-indigo-500 bg-gradient-to-br from-indigo-600 to-purple-600">
-                        {openIssuesCount}
-                      </Badge>
-                    </div>
+                  {link.content}
+                  {count > 0 && (
+                    <span className="count-pill ml-auto">{count}</span>
                   )}
-              </a>
-            </Link>
-          );
-        })}
-      </Transition>
-      <div className="padding-bottom-safe border-t border-gray-600 bg-gray-800 bg-opacity-90 backdrop-blur">
-        <div className="flex h-full items-center justify-between px-6 py-4 text-gray-100">
-          {filteredLinks
-            .slice(0, filteredLinks.length === 5 ? 5 : 4)
-            .map((link) => {
-              const isActive =
-                router.pathname.match(link.activeRegExp) && !isOpen;
-              return (
-                <Link key={`mobile-menu-link-${link.href}`} href={link.href}>
-                  <a
-                    className={`relative flex flex-col items-center space-y-1 ${
-                      isActive ? 'text-indigo-500' : ''
-                    }`}
-                  >
-                    {cloneElement(
-                      isActive ? link.svgIconSelected : link.svgIcon,
-                      {
-                        className: 'h-6 w-6',
-                      }
-                    )}
-                    {link.href === '/requests' &&
-                      pendingRequestsCount > 0 &&
-                      hasPermission(Permission.MANAGE_REQUESTS) && (
-                        <div className="absolute left-3 bottom-3">
-                          <Badge
-                            className={`bg-gradient-to-br ${
-                              router.pathname.match(link.activeRegExp)
-                                ? 'border-indigo-600 from-indigo-700 to-purple-700'
-                                : 'border-indigo-500 from-indigo-600 to-purple-600'
-                            } flex ${
-                              pendingRequestsCount > 99 ? 'w-6' : 'w-4'
-                            } h-4  items-center justify-center !px-[5px] !py-[7px] text-[8px]`}
-                          >
-                            {pendingRequestsCount > 99
-                              ? '99+'
-                              : pendingRequestsCount}
-                          </Badge>
-                        </div>
-                      )}
-                  </a>
-                </Link>
-              );
-            })}
-          {filteredLinks.length > 4 && filteredLinks.length !== 5 && (
+                </a>
+              </Link>
+            );
+          })}
+        </Transition>
+        <nav className="tab-bar">
+          {tabs.map((link) => {
+            const isActive =
+              !!router.pathname.match(link.activeRegExp) && !isOpen;
+
+            return (
+              <Link key={`mobile-menu-link-${link.href}`} href={link.href}>
+                <a
+                  className={`tab ${isActive ? 'tab-active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {renderTab(
+                    isActive ? link.svgIconSelected : link.svgIcon,
+                    link.content,
+                    isActive,
+                    getCount(link.href)
+                  )}
+                </a>
+              </Link>
+            );
+          })}
+          {otherLinks.length > 0 && (
             <button
-              className={`flex flex-col items-center space-y-1 ${
-                isOpen ? 'text-indigo-500' : ''
-              }`}
+              type="button"
+              className={`tab ${isOpen || isOtherActive ? 'tab-active' : ''}`}
+              aria-expanded={isOpen}
               onClick={() => toggle()}
             >
-              {isOpen ? (
-                <XMarkIcon className="h-6 w-6" />
-              ) : (
-                <EllipsisHorizontalIcon className="h-6 w-6" />
+              {renderTab(
+                isOpen ? <XMarkIcon /> : <EllipsisHorizontalIcon />,
+                intl.formatMessage(messages.more),
+                isOpen || isOtherActive,
+                isOpen ? 0 : otherCount
               )}
             </button>
           )}
-        </div>
+        </nav>
       </div>
     </div>
   );

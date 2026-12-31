@@ -506,7 +506,7 @@ const SettingsPlex = ({ onComplete }: SettingsPlexProps) => {
                 </label>
                 <div className="form-input-area">
                   <div className="form-input-field">
-                    <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
+                    <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-gray-100 sm:text-sm">
                       {values.useSsl ? 'https://' : 'http://'}
                     </span>
                     <Field
@@ -596,7 +596,7 @@ const SettingsPlex = ({ onComplete }: SettingsPlexProps) => {
               </div>
               <div className="actions">
                 <div className="flex justify-end">
-                  <span className="ml-3 inline-flex rounded-md shadow-sm">
+                  <span className="ml-3 inline-flex">
                     <Button
                       buttonType="primary"
                       type="submit"
@@ -794,7 +794,7 @@ const SettingsPlex = ({ onComplete }: SettingsPlexProps) => {
                     </label>
                     <div className="form-input-area">
                       <div className="form-input-field">
-                        <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
+                        <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-gray-100 sm:text-sm">
                           {values.tautulliUseSsl ? 'https://' : 'http://'}
                         </span>
                         <Field
@@ -925,7 +925,7 @@ const SettingsPlex = ({ onComplete }: SettingsPlexProps) => {
                   </div>
                   <div className="actions">
                     <div className="flex justify-end">
-                      <span className="ml-3 inline-flex rounded-md shadow-sm">
+                      <span className="ml-3 inline-flex">
                         <Button
                           buttonType="primary"
                           type="submit"

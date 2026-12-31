@@ -148,7 +148,7 @@ const PersonDetails = () => {
                 canExpand
               />
               {media.character && (
-                <div className="mt-2 w-full truncate text-center text-xs text-gray-300">
+                <div className="w-full truncate text-sm text-gray-400">
                   {intl.formatMessage(messages.ascharacter, {
                     character: media.character,
                   })}
@@ -188,7 +188,7 @@ const PersonDetails = () => {
                 canExpand
               />
               {media.job && (
-                <div className="mt-2 w-full truncate text-center text-xs text-gray-300">
+                <div className="w-full truncate text-sm text-gray-400">
                   {media.job}
                 </div>
               )}
@@ -217,12 +217,10 @@ const PersonDetails = () => {
         </div>
       )}
       <div
-        className={`relative z-10 mt-4 mb-8 flex flex-col items-center lg:flex-row ${
-          data.biography ? 'lg:items-start' : ''
-        }`}
+        className={`relative z-10 mt-16 mb-10 flex flex-col items-start lg:flex-row lg:gap-10 `}
       >
         {data.profilePath && (
-          <div className="relative mb-6 mr-0 h-36 w-36 flex-shrink-0 overflow-hidden rounded-full ring-1 ring-gray-700 lg:mb-0 lg:mr-6 lg:h-44 lg:w-44">
+          <div className="relative mb-6 h-48 w-32 flex-shrink-0 overflow-hidden rounded-md shadow-2xl lg:mb-0 lg:h-[21rem] lg:w-56">
             <CachedImage
               src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${data.profilePath}`}
               alt=""
@@ -231,10 +229,16 @@ const PersonDetails = () => {
             />
           </div>
         )}
-        <div className="text-center text-gray-300 lg:text-left">
-          <h1 className="text-3xl text-white lg:text-4xl">{data.name}</h1>
-          <div className="mt-1 mb-2 space-y-1 text-xs text-white sm:text-sm lg:text-base">
-            <div>{personAttributes.join(' | ')}</div>
+        <div className="max-w-3xl text-gray-200">
+          <h1 className="text-3xl font-bold leading-tight text-white lg:text-5xl">
+            {data.name}
+          </h1>
+          <div className="mt-3 mb-3 space-y-1 text-sm text-gray-300">
+            <div className="flex flex-wrap gap-x-4">
+              {personAttributes.map((attribute) => (
+                <span key={attribute}>{attribute}</span>
+              ))}
+            </div>
             {(data.alsoKnownAs ?? []).length > 0 && (
               <div>
                 {intl.formatMessage(messages.alsoknownas, {
@@ -263,7 +267,9 @@ const PersonDetails = () => {
                     <Ellipsis className="relative -top-0.5 ml-2 inline-block opacity-70 transition duration-300 group-hover:opacity-100" />
                   }
                 >
-                  <p className="pt-2 text-sm lg:text-base">{data.biography}</p>
+                  <p className="pt-2 text-base leading-relaxed">
+                    {data.biography}
+                  </p>
                 </TruncateMarkup>
               </div>
             </div>

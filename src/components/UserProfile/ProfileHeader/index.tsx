@@ -36,12 +36,12 @@ const ProfileHeader = ({ user, isSettingsPage }: ProfileHeaderProps) => {
   }
 
   return (
-    <div className="relative z-40 mt-6 mb-12 lg:flex lg:items-end lg:justify-between lg:space-x-5">
+    <div className="relative z-40 mt-10 mb-10 lg:flex lg:items-end lg:justify-between lg:space-x-5">
       <div className="flex items-end justify-items-end space-x-5">
         <div className="flex-shrink-0">
           <div className="relative">
             <img
-              className="h-24 w-24 rounded-full bg-gray-600 object-cover ring-1 ring-gray-700"
+              className="h-20 w-20 rounded-full bg-gray-700 object-cover sm:h-24 sm:w-24"
               src={user.avatar}
               alt=""
             />
@@ -58,21 +58,19 @@ const ProfileHeader = ({ user, isSettingsPage }: ProfileHeaderProps) => {
                 user.id === loggedInUser?.id ? '/profile' : `/users/${user.id}`
               }
             >
-              <a className="text-overseerr text-lg font-bold hover:to-purple-200 sm:text-2xl">
+              <a className="text-2xl font-bold text-white sm:text-4xl">
                 {user.displayName}
               </a>
             </Link>
             {user.email && user.displayName.toLowerCase() !== user.email && (
-              <span className="text-sm text-gray-400 sm:ml-2 sm:text-lg">
+              <span className="text-sm text-gray-400 sm:ml-3 sm:text-base">
                 ({user.email})
               </span>
             )}
           </h1>
-          <p className="text-sm font-medium text-gray-400">
-            {subtextItems.reduce((prev, curr) => (
-              <>
-                {prev} | {curr}
-              </>
+          <p className="flex flex-wrap gap-x-4 text-sm text-gray-300">
+            {subtextItems.map((item, index) => (
+              <span key={`subtext-${index}`}>{item}</span>
             ))}
           </p>
         </div>

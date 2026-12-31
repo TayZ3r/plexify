@@ -20,7 +20,7 @@ const Badge = (
   ref?: React.Ref<HTMLElement>
 ) => {
   const badgeStyle = [
-    'px-2 inline-flex text-xs leading-5 font-semibold rounded-full whitespace-nowrap',
+    'px-2 inline-flex text-xs leading-5 font-semibold rounded whitespace-nowrap',
   ];
 
   if (href) {
@@ -31,31 +31,25 @@ const Badge = (
 
   switch (badgeType) {
     case 'danger':
-      badgeStyle.push(
-        'bg-red-600 bg-opacity-80 border-red-500 border !text-red-100'
-      );
+      badgeStyle.push('bg-red-900 !text-red-200');
       if (href) {
-        badgeStyle.push('hover:bg-red-500 bg-opacity-100');
+        badgeStyle.push('hover:bg-red-800');
       }
       break;
     case 'warning':
-      badgeStyle.push(
-        'bg-yellow-500 bg-opacity-80 border-yellow-500 border !text-yellow-100'
-      );
+      badgeStyle.push('bg-yellow-900 !text-yellow-200');
       if (href) {
-        badgeStyle.push('hover:bg-yellow-500 hover:bg-opacity-100');
+        badgeStyle.push('hover:bg-yellow-800');
       }
       break;
     case 'success':
-      badgeStyle.push(
-        'bg-green-500 bg-opacity-80 border border-green-500 !text-green-100'
-      );
+      badgeStyle.push('bg-green-900 !text-green-200');
       if (href) {
-        badgeStyle.push('hover:bg-green-500 hover:bg-opacity-100');
+        badgeStyle.push('hover:bg-green-800');
       }
       break;
     case 'dark':
-      badgeStyle.push('bg-gray-900 !text-gray-400');
+      badgeStyle.push('bg-gray-900 !text-gray-300');
       if (href) {
         badgeStyle.push('hover:bg-gray-800');
       }
@@ -67,11 +61,9 @@ const Badge = (
       }
       break;
     default:
-      badgeStyle.push(
-        'bg-indigo-500 bg-opacity-80 border border-indigo-500 !text-indigo-100'
-      );
+      badgeStyle.push('bg-indigo-800 !text-indigo-100');
       if (href) {
-        badgeStyle.push('hover:bg-indigo-500 hover:bg-opacity-100');
+        badgeStyle.push('hover:bg-indigo-700');
       }
   }
 

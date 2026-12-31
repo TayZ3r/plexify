@@ -48,8 +48,8 @@ const isMovie = (movie: MovieDetails | TvDetails): movie is MovieDetails => {
 
 const RequestCardPlaceholder = () => {
   return (
-    <div className="relative w-72 animate-pulse rounded-xl bg-gray-700 p-4 sm:w-96">
-      <div className="w-20 sm:w-28">
+    <div className="relative w-[82vw] max-w-sm animate-pulse rounded-lg bg-gray-700 p-4 sm:w-96">
+      <div className="w-24 sm:w-28">
         <div className="w-full" style={{ paddingBottom: '150%' }} />
       </div>
     </div>
@@ -80,10 +80,10 @@ const RequestCardError = ({ requestData }: RequestCardErrorProps) => {
 
   return (
     <div
-      className="relative flex w-72 overflow-hidden rounded-xl bg-gray-800 p-4 text-gray-400 shadow ring-1 ring-red-500 sm:w-96"
+      className="relative flex w-[82vw] max-w-sm overflow-hidden rounded-lg bg-gray-800 p-4 text-gray-400 shadow ring-1 ring-red-500 sm:w-96"
       data-testid="request-card"
     >
-      <div className="w-20 sm:w-28">
+      <div className="w-24 sm:w-28">
         <div className="w-full" style={{ paddingBottom: '150%' }}>
           <div className="absolute inset-0 z-10 flex min-w-0 flex-1 flex-col p-4">
             <div
@@ -319,7 +319,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
         }}
       />
       <div
-        className="relative flex w-72 overflow-hidden rounded-xl bg-gray-800 bg-cover bg-center p-4 text-gray-400 shadow ring-1 ring-gray-700 sm:w-96"
+        className="relative flex w-[82vw] max-w-sm overflow-hidden rounded-lg bg-gray-800 bg-cover bg-center p-4 text-gray-300 sm:w-96"
         data-testid="request-card"
       >
         {title.backdropPath && (
@@ -334,7 +334,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
               className="absolute inset-0"
               style={{
                 backgroundImage:
-                  'linear-gradient(135deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 75%)',
+                  'linear-gradient(135deg, rgba(33, 33, 40, 0.92) 0%, rgba(33, 33, 40, 0.6) 100%)',
               }}
             />
           </div>
@@ -343,7 +343,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
           className="relative z-10 flex min-w-0 flex-1 flex-col pr-4"
           data-testid="request-card-title"
         >
-          <div className="hidden text-xs font-medium text-white sm:flex">
+          <div className="text-sm text-gray-300">
             {(isMovie(title) ? title.releaseDate : title.firstAirDate)?.slice(
               0,
               4
@@ -380,7 +380,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
             </div>
           )}
           {!isMovie(title) && request.seasons.length > 0 && (
-            <div className="my-0.5 hidden items-center text-sm sm:my-1 sm:flex">
+            <div className="my-0.5 flex items-center text-sm sm:my-1">
               <span className="mr-2 font-bold ">
                 {intl.formatMessage(messages.seasons, {
                   seasonCount:
@@ -392,7 +392,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
               <div className="hide-scrollbar overflow-x-scroll">
                 {request.seasons.map((season) => (
                   <span key={`season-${season.id}`} className="mr-2">
-                    <Badge>
+                    <Badge badgeType="light">
                       {season.seasonNumber === 0
                         ? intl.formatMessage(globalMessages.specials)
                         : season.seasonNumber}
@@ -481,47 +481,23 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
                     <Button
                       buttonType="success"
                       buttonSize="sm"
-                      className="hidden sm:block"
+                      className="max-sm:min-h-[2.5rem]"
                       onClick={() => modifyRequest('approve')}
                     >
                       <CheckIcon />
                       <span>{intl.formatMessage(globalMessages.approve)}</span>
                     </Button>
-                    <Tooltip
-                      content={intl.formatMessage(messages.approverequest)}
-                    >
-                      <Button
-                        buttonType="success"
-                        buttonSize="sm"
-                        className="sm:hidden"
-                        onClick={() => modifyRequest('approve')}
-                      >
-                        <CheckIcon />
-                      </Button>
-                    </Tooltip>
                   </div>
                   <div>
                     <Button
                       buttonType="danger"
                       buttonSize="sm"
-                      className="hidden sm:block"
+                      className="max-sm:min-h-[2.5rem]"
                       onClick={() => modifyRequest('decline')}
                     >
                       <XMarkIcon />
                       <span>{intl.formatMessage(globalMessages.decline)}</span>
                     </Button>
-                    <Tooltip
-                      content={intl.formatMessage(messages.declinerequest)}
-                    >
-                      <Button
-                        buttonType="danger"
-                        buttonSize="sm"
-                        className="sm:hidden"
-                        onClick={() => modifyRequest('decline')}
-                      >
-                        <XMarkIcon />
-                      </Button>
-                    </Tooltip>
                   </div>
                 </>
               )}
@@ -535,23 +511,13 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
                     <Button
                       buttonType="primary"
                       buttonSize="sm"
-                      className="hidden sm:block"
+                      className="max-sm:min-h-[2.5rem]"
                       onClick={() => setShowEditModal(true)}
                     >
                       <PencilIcon />
                       <span>{intl.formatMessage(globalMessages.edit)}</span>
                     </Button>
                   )}
-                  <Tooltip content={intl.formatMessage(messages.editrequest)}>
-                    <Button
-                      buttonType="primary"
-                      buttonSize="sm"
-                      className="sm:hidden"
-                      onClick={() => setShowEditModal(true)}
-                    >
-                      <PencilIcon />
-                    </Button>
-                  </Tooltip>
                 </div>
               )}
             {requestData.status === MediaRequestStatus.PENDING &&
@@ -561,22 +527,12 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
                   <Button
                     buttonType="danger"
                     buttonSize="sm"
-                    className="hidden sm:block"
+                    className="max-sm:min-h-[2.5rem]"
                     onClick={() => deleteRequest()}
                   >
                     <XMarkIcon />
                     <span>{intl.formatMessage(globalMessages.cancel)}</span>
                   </Button>
-                  <Tooltip content={intl.formatMessage(messages.cancelrequest)}>
-                    <Button
-                      buttonType="danger"
-                      buttonSize="sm"
-                      className="sm:hidden"
-                      onClick={() => deleteRequest()}
-                    >
-                      <XMarkIcon />
-                    </Button>
-                  </Tooltip>
                 </div>
               )}
           </div>
@@ -588,7 +544,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
               : `/tv/${requestData.media.tmdbId}`
           }
         >
-          <a className="w-20 flex-shrink-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-md shadow-sm transition duration-300 hover:scale-105 hover:shadow-md sm:w-28">
+          <a className="w-24 flex-shrink-0 cursor-pointer overflow-hidden rounded shadow-lg sm:w-28">
             <CachedImage
               src={
                 title.posterPath

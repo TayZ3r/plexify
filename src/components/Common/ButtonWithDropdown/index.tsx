@@ -18,12 +18,10 @@ const DropdownItem = ({
 
   switch (buttonType) {
     case 'ghost':
-      styleClass +=
-        ' bg-transparent rounded hover:bg-gradient-to-br from-indigo-600 to-purple-600 text-white focus:border-gray-500 focus:text-white';
+      styleClass += ' rounded hover:bg-gray-700';
       break;
     default:
-      styleClass +=
-        ' bg-indigo-600 rounded hover:bg-indigo-500 focus:border-indigo-700 focus:text-white';
+      styleClass += ' rounded hover:bg-gray-700';
   }
   return (
     <a
@@ -63,24 +61,23 @@ const ButtonWithDropdown = ({
   switch (buttonType) {
     case 'ghost':
       styleClasses.mainButtonClasses +=
-        ' bg-transparent border-gray-600 hover:border-gray-200 focus:border-gray-100 active:border-gray-100';
+        ' bg-gray-900 bg-opacity-40 border-gray-500 hover:border-gray-300 hover:bg-opacity-60';
       styleClasses.dropdownSideButtonClasses = styleClasses.mainButtonClasses;
-      styleClasses.dropdownClasses +=
-        ' bg-gray-800 border border-gray-700 bg-opacity-80 p-1 backdrop-blur';
+      styleClasses.dropdownClasses += ' panel px-1';
       break;
     default:
       styleClasses.mainButtonClasses +=
-        ' bg-indigo-600 border-indigo-500 bg-opacity-80 hover:bg-opacity-100 hover:border-indigo-500 active:bg-indigo-700 active:border-indigo-700 focus:ring-blue';
+        ' bg-indigo-600 border-indigo-600 hover:bg-indigo-500 active:bg-indigo-700';
       styleClasses.dropdownSideButtonClasses +=
-        ' bg-indigo-600 bg-opacity-80 border-indigo-500 hover:bg-opacity-100 active:bg-opacity-100 focus:ring-blue';
-      styleClasses.dropdownClasses += ' bg-indigo-600 p-1';
+        ' bg-indigo-600 border-indigo-600 border-l-indigo-400 hover:bg-indigo-500 active:bg-indigo-700';
+      styleClasses.dropdownClasses += ' panel px-1';
   }
 
   return (
-    <span className="relative inline-flex h-full rounded-md shadow-sm">
+    <span className="button-with-dropdown relative inline-flex h-full rounded-md">
       <button
         type="button"
-        className={`relative z-10 inline-flex h-full items-center px-4 py-2 text-sm font-medium leading-5 transition duration-150 ease-in-out hover:z-20 focus:z-20 focus:outline-none ${
+        className={`relative z-10 inline-flex h-full flex-1 items-center justify-center px-4 py-2 text-sm font-semibold leading-5 transition-colors hover:z-20 focus:z-20 ${
           styleClasses.mainButtonClasses
         } ${children ? 'rounded-l-md' : 'rounded-md'} ${className}`}
         ref={buttonRef}
@@ -108,10 +105,8 @@ const ButtonWithDropdown = ({
             leaveFrom="opacity-100 scale-100"
             leaveTo="opacity-0 scale-95"
           >
-            <div className="absolute right-0 z-40 mt-2 -mr-1 w-56 origin-top-right rounded-md shadow-lg">
-              <div
-                className={`rounded-md ring-1 ring-black ring-opacity-5 ${styleClasses.dropdownClasses}`}
-              >
+            <div className="absolute right-0 z-40 mt-2 -mr-1 w-56 origin-top-right shadow-2xl">
+              <div className={`${styleClasses.dropdownClasses}`}>
                 <div className="py-1">{children}</div>
               </div>
             </div>

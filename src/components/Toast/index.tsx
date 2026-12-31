@@ -27,8 +27,8 @@ const Toast = ({
         leaveFrom="opacity-100 scale-100"
         leaveTo="opacity-0 scale-90"
       >
-        <div className="pointer-events-auto w-full max-w-sm rounded-lg bg-gray-800 shadow-lg ring-1 ring-gray-500">
-          <div className="overflow-hidden rounded-lg ring-1 ring-black ring-opacity-5">
+        <div className="panel pointer-events-auto w-full max-w-sm shadow-2xl">
+          <div className="overflow-hidden">
             <div className="p-4">
               <div className="flex items-start">
                 <div className="flex-shrink-0">
@@ -39,7 +39,7 @@ const Toast = ({
                     <ExclamationCircleIcon className="h-6 w-6 text-red-500" />
                   )}
                   {appearance === 'info' && (
-                    <InformationCircleIcon className="h-6 w-6 text-indigo-500" />
+                    <InformationCircleIcon className="h-6 w-6 text-indigo-400" />
                   )}
                   {appearance === 'warning' && (
                     <ExclamationTriangleIcon className="h-6 w-6 text-orange-400" />

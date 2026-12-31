@@ -173,7 +173,7 @@ const UserSessions = () => {
             return (
               <div
                 key={session.id}
-                className="flex w-full flex-col justify-between gap-4 rounded-xl bg-gray-800 p-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:flex-row xl:items-center"
+                className="flex w-full flex-col justify-between gap-4 rounded-lg bg-gray-800 p-4 text-gray-400  xl:flex-row xl:items-center"
               >
                 <div className="flex min-w-0 items-center xl:w-1/3">
                   <div className="h-auto w-10 flex-shrink-0">

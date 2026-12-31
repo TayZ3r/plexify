@@ -35,26 +35,20 @@ const Error = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
       data-testid="title-card"
     >
       <div
-        className="relative transform-gpu cursor-default overflow-hidden rounded-xl bg-gray-800 bg-cover shadow outline-none ring-1 ring-gray-700  transition duration-300"
+        className="relative transform-gpu cursor-default overflow-hidden rounded-md bg-gray-800 bg-cover"
         style={{
           paddingBottom: '150%',
         }}
       >
         <div className="absolute inset-0 h-full w-full overflow-hidden">
           <div className="absolute left-0 right-0 flex items-center justify-between p-2">
-            <div
-              className={`pointer-events-none z-40 rounded-full shadow ${
-                type === 'movie' ? 'bg-blue-500' : 'bg-purple-600'
-              }`}
-            >
-              <div className="flex h-4 items-center px-2 py-2 text-center text-xs font-medium uppercase tracking-wider text-white sm:h-5">
-                {type === 'movie'
-                  ? intl.formatMessage(globalMessages.movie)
-                  : intl.formatMessage(globalMessages.tvshow)}
-              </div>
-            </div>
+            <span className="text-xs font-medium text-gray-300">
+              {type === 'movie'
+                ? intl.formatMessage(globalMessages.movie)
+                : intl.formatMessage(globalMessages.tvshow)}
+            </span>
             <div className="pointer-events-none z-40">
-              <div className="flex h-4 w-4 items-center justify-center rounded-full bg-green-400 text-white shadow sm:h-5 sm:w-5">
+              <div className="flex h-4 w-4 items-center justify-center rounded-full bg-green-600 text-white shadow sm:h-5 sm:w-5">
                 <CheckIcon className="h-3 w-3 sm:h-4 sm:w-4" />
               </div>
             </div>
@@ -63,7 +57,7 @@ const Error = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
           <div className="flex h-full w-full items-end">
             <div className="px-2 pb-11 text-white">
               <h1
-                className="whitespace-normal text-xl font-bold leading-tight"
+                className="whitespace-normal text-base font-semibold leading-tight"
                 style={{
                   WebkitLineClamp: 3,
                   display: '-webkit-box',
@@ -92,14 +86,14 @@ const Error = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
                 }}
               >
                 <div className="flex items-center">
-                  <span className="mr-2 font-bold text-gray-400">
+                  <span className="mr-2 text-gray-400">
                     {intl.formatMessage(messages.tmdbid)}
                   </span>
                   {tmdbId}
                 </div>
                 {!!tvdbId && (
                   <div className="mt-2 flex items-center sm:mt-1">
-                    <span className="mr-2 font-bold text-gray-400">
+                    <span className="mr-2 text-gray-400">
                       {intl.formatMessage(messages.tvdbid)}
                     </span>
                     {tvdbId}

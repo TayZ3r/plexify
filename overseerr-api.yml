@@ -4965,6 +4965,56 @@ paths:
                         - $ref: '#/components/schemas/MovieResult'
                         - $ref: '#/components/schemas/TvResult'
                         - $ref: '#/components/schemas/PersonResult'
+  /discover/spotlight:
+    get:
+      summary: Trending titles recently added to the library
+      description: Returns up to 10 available movies and series, trending ones first. Recent additions complete the list when the user is allowed to see them.
+      tags:
+        - search
+      parameters:
+        - in: query
+          name: language
+          schema:
+            type: string
+            example: en
+      responses:
+        '200':
+          description: Results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: number
+                          example: 693134
+                        mediaType:
+                          type: string
+                          enum: [movie, tv]
+                        title:
+                          type: string
+                        year:
+                          type: string
+                          example: '2024'
+                        genres:
+                          type: array
+                          items:
+                            type: string
+                        posterPath:
+                          type: string
+                        backdropPath:
+                          type: string
+                        voteAverage:
+                          type: number
+                        voteCount:
+                          type: number
+                        trending:
+                          type: boolean
   /discover/keyword/{keywordId}/movies:
     get:
       summary: Get movies from keyword

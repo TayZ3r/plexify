@@ -148,7 +148,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
                             <span
                               aria-hidden="true"
                               className={`${
-                                isAllUsers() ? 'bg-indigo-500' : 'bg-gray-800'
+                                isAllUsers() ? 'bg-indigo-500' : 'bg-gray-600'
                               } absolute mx-auto h-4 w-9 rounded-full transition-colors duration-200 ease-in-out`}
                             ></span>
                             <span
@@ -159,7 +159,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
                             ></span>
                           </span>
                         </th>
-                        <th className="bg-gray-500 px-1 py-3 text-left text-xs font-medium uppercase leading-4 tracking-wider text-gray-200 md:px-6">
+                        <th className="bg-gray-700 px-1 py-3 text-left text-sm font-medium leading-4 text-gray-300 md:px-6">
                           {intl.formatMessage(messages.user)}
                         </th>
                       </tr>

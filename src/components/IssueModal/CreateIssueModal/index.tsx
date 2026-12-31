@@ -8,7 +8,7 @@ import useSettings from '@app/hooks/useSettings';
 import { Permission, useUser } from '@app/hooks/useUser';
 import globalMessages from '@app/i18n/globalMessages';
 import { RadioGroup } from '@headlessui/react';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/solid';
+import { ChevronRightIcon } from '@heroicons/react/24/solid';
 import type Issue from '@server/entity/Issue';
 import type { MovieDetails } from '@server/models/Movie';
 import type { TvDetails } from '@server/models/Tv';
@@ -121,7 +121,7 @@ const CreateIssueModal = ({
                 <Link href={`/issues/${newIssue.data.id}`}>
                   <Button as="a" className="mt-4">
                     <span>{intl.formatMessage(messages.toastviewissue)}</span>
-                    <ArrowRightCircleIcon />
+                    <ChevronRightIcon />
                   </Button>
                 </Link>
               </>,
@@ -256,7 +256,7 @@ const CreateIssueModal = ({
                           : '',
                         checked
                           ? 'z-10 border border-indigo-500 bg-indigo-400 bg-opacity-20'
-                          : 'border-gray-500',
+                          : 'border-gray-600',
                         'relative flex cursor-pointer border p-4 focus:outline-none'
                       )
                     }

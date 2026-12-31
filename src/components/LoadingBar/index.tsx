@@ -16,7 +16,7 @@ const Bar = ({ progress, isFinished }: BarProps) => {
       }`}
     >
       <div
-        className="bg-indigo-400 transition-width duration-300"
+        className="bg-gradient-to-r from-brand-red to-indigo-500 transition-width duration-300"
         style={{
           height: '3px',
           width: `${progress * 100}%`,

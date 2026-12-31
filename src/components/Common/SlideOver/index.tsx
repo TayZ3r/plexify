@@ -46,7 +46,7 @@ const SlideOver = ({
     >
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
-        className={`fixed inset-0 z-50 overflow-hidden bg-gray-800 bg-opacity-70`}
+        className={`fixed inset-0 z-50 overflow-hidden bg-black bg-opacity-70`}
         onClick={() => onClose()}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
@@ -55,32 +55,33 @@ const SlideOver = ({
         }}
       >
         <div className="absolute inset-0 overflow-hidden">
-          <section className="absolute inset-y-0 right-0 flex max-w-full">
+          <section className="absolute inset-y-0 right-0 flex max-w-full max-sm:top-auto max-sm:h-[92%] max-sm:w-full">
             <Transition.Child
               appear
-              enter="transition-transform ease-in-out duration-500 sm:duration-700"
-              enterFrom="translate-x-full"
-              enterTo="translate-x-0"
-              leave="transition-transform ease-in-out duration-500 sm:duration-700"
-              leaveFrom="translate-x-0"
-              leaveTo="translate-x-full"
+              enter="transition-transform ease-in-out duration-300"
+              className="max-sm:w-full"
+              enterFrom="max-sm:translate-y-full sm:translate-x-full"
+              enterTo="max-sm:translate-y-0 sm:translate-x-0"
+              leave="transition-transform ease-in-out duration-300"
+              leaveFrom="max-sm:translate-y-0 sm:translate-x-0"
+              leaveTo="max-sm:translate-y-full sm:translate-x-full"
             >
               {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
               <div
-                className="slideover relative h-full w-screen max-w-md p-2 sm:p-3"
+                className="slideover relative h-full w-full sm:w-screen sm:max-w-md sm:p-3"
                 ref={slideoverRef}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex h-full flex-col rounded-lg bg-gray-800 bg-opacity-80 shadow-xl ring-1 ring-gray-700 backdrop-blur">
+                <div className="panel flex h-full flex-col shadow-2xl max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0">
                   <header className="space-y-1 border-b border-gray-700 py-4 px-4">
                     <div className="flex items-center justify-between space-x-3">
-                      <h2 className="text-overseerr text-2xl font-bold leading-7">
+                      <h2 className="text-xl font-bold leading-7 text-white">
                         {title}
                       </h2>
                       <div className="flex h-7 items-center">
                         <button
                           aria-label="Close panel"
-                          className="text-gray-200 transition duration-150 ease-in-out hover:text-white"
+                          className="-m-2.5 p-2.5 text-gray-400 transition-colors hover:text-white"
                           onClick={() => onClose()}
                         >
                           <XMarkIcon className="h-6 w-6" />
@@ -89,7 +90,7 @@ const SlideOver = ({
                     </div>
                     {subText && (
                       <div>
-                        <p className="font-semibold leading-5 text-gray-300">
+                        <p className="text-sm leading-5 text-gray-400">
                           {subText}
                         </p>
                       </div>

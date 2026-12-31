@@ -73,7 +73,7 @@ const RequestItemError = ({
   });
 
   return (
-    <div className="flex h-64 w-full flex-col justify-center rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-red-500 xl:h-28 xl:flex-row">
+    <div className="flex h-64 w-full flex-col justify-center rounded-lg bg-gray-800 py-4 text-gray-300 ring-1 ring-red-500 xl:min-h-[8rem] xl:flex-row">
       <div className="flex w-full flex-col justify-between overflow-hidden sm:flex-row">
         <div className="flex w-full flex-col justify-center overflow-hidden pl-4 pr-4 sm:pr-0 xl:w-7/12 2xl:w-2/3">
           <div className="flex text-lg font-bold text-white xl:text-xl">
@@ -255,7 +255,7 @@ const RequestItemError = ({
           )}
         </div>
       </div>
-      <div className="z-10 mt-4 flex w-full flex-col justify-center pl-4 pr-4 xl:mt-0 xl:w-96 xl:items-end xl:pl-0">
+      <div className="z-10 mt-4 flex w-full flex-col justify-center pl-4 pr-4 xl:mt-0 xl:w-80 xl:items-end xl:pr-5 xl:pl-0">
         {hasPermission(Permission.MANAGE_REQUESTS) && requestData?.media.id && (
           <Button
             className="w-full"
@@ -349,7 +349,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
   if (!title && !error) {
     return (
       <div
-        className="h-64 w-full animate-pulse rounded-xl bg-gray-800 xl:h-28"
+        className="h-64 w-full animate-pulse rounded-lg bg-gray-800 xl:h-32"
         ref={ref}
       />
     );
@@ -378,9 +378,9 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
           setShowEditModal(false);
         }}
       />
-      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:h-28 xl:flex-row">
+      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-lg bg-gray-800 py-4 text-gray-300 xl:min-h-[8rem] xl:flex-row xl:items-center">
         {title.backdropPath && (
-          <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
+          <div className="absolute inset-0 z-0 w-full bg-cover bg-center opacity-60 xl:w-1/2">
             <CachedImage
               src={`https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${title.backdropPath}`}
               alt=""
@@ -391,7 +391,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               className="absolute inset-0"
               style={{
                 backgroundImage:
-                  'linear-gradient(90deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 1) 100%)',
+                  'linear-gradient(90deg, rgba(33, 33, 40, 0.8) 0%, rgba(33, 33, 40, 1) 100%)',
               }}
             />
           </div>
@@ -405,7 +405,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                   : `/tv/${requestData.media.tmdbId}`
               }
             >
-              <a className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105">
+              <a className="relative h-auto w-16 flex-shrink-0 overflow-hidden rounded">
                 <CachedImage
                   src={
                     title.posterPath
@@ -420,8 +420,8 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                 />
               </a>
             </Link>
-            <div className="flex flex-col justify-center overflow-hidden pl-2 xl:pl-4">
-              <div className="pt-0.5 text-xs font-medium text-white sm:pt-1">
+            <div className="flex flex-col justify-center overflow-hidden pl-4">
+              <div className="pt-0.5 text-sm text-gray-300 sm:pt-1">
                 {(isMovie(title)
                   ? title.releaseDate
                   : title.firstAirDate
@@ -451,7 +451,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                   <div className="hide-scrollbar flex flex-nowrap overflow-x-scroll">
                     {request.seasons.map((season) => (
                       <span key={`season-${season.id}`} className="mr-2">
-                        <Badge>
+                        <Badge badgeType="light">
                           {season.seasonNumber === 0
                             ? intl.formatMessage(globalMessages.specials)
                             : season.seasonNumber}
@@ -463,7 +463,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               )}
             </div>
           </div>
-          <div className="z-10 mt-4 ml-4 flex w-full flex-col justify-center overflow-hidden pr-4 text-sm sm:ml-2 sm:mt-0 xl:flex-1 xl:pr-0">
+          <div className="z-10 mt-4 ml-4 flex w-full flex-col justify-center overflow-hidden pr-4 text-sm max-sm:mt-3 sm:ml-2 sm:mt-0 xl:flex-1 xl:pr-0">
             <div className="card-field">
               <span className="card-field-name">
                 {intl.formatMessage(globalMessages.status)}
@@ -614,7 +614,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
             )}
           </div>
         </div>
-        <div className="z-10 mt-4 flex w-full flex-col justify-center space-y-2 pl-4 pr-4 xl:mt-0 xl:w-96 xl:items-end xl:pl-0">
+        <div className="z-10 mt-4 flex w-full flex-col justify-center space-y-2 pl-4 pr-4 max-sm:mt-3 xl:mt-0 xl:w-80 xl:items-end xl:pr-5 xl:pl-0">
           {requestData.status === MediaRequestStatus.FAILED &&
             hasPermission(Permission.MANAGE_REQUESTS) && (
               <Button
@@ -639,7 +639,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               <ConfirmButton
                 onClick={() => deleteRequest()}
                 confirmText={intl.formatMessage(globalMessages.areyousure)}
-                className="w-full"
+                className="w-full max-sm:w-auto max-sm:self-start"
               >
                 <TrashIcon />
                 <span>{intl.formatMessage(messages.deleterequest)}</span>
@@ -678,7 +678,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               <span className="w-full">
                 <Button
                   className="w-full"
-                  buttonType="primary"
+                  buttonType="default"
                   onClick={() => setShowEditModal(true)}
                 >
                   <PencilIcon />

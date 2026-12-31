@@ -36,6 +36,7 @@ import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
 import { Disclosure, Transition } from '@headlessui/react';
 import {
   ArrowRightCircleIcon,
+  ChevronRightIcon,
   CogIcon,
   ExclamationTriangleIcon,
   FilmIcon,
@@ -293,13 +294,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
             objectFit="cover"
             priority
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
-            }}
-          />
+          <div className="absolute inset-0" />
         </div>
       )}
       <PageTitle title={data.name} />
@@ -400,7 +395,6 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                 .reduce((prev, curr) => (
                   <>
                     {prev}
-                    <span>|</span>
                     {curr}
                   </>
                 ))}
@@ -432,7 +426,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                 <Button
                   buttonType="warning"
                   onClick={() => setShowIssueModal(true)}
-                  className="ml-2 first:ml-0"
+                  className="media-action-icon ml-2 first:ml-0"
                 >
                   <ExclamationTriangleIcon />
                 </Button>
@@ -443,7 +437,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
               <Button
                 buttonType="ghost"
                 onClick={() => setShowManager(true)}
-                className="relative ml-2 first:ml-0"
+                className="media-action-icon relative ml-2 first:ml-0"
               >
                 <CogIcon className="!mr-0" />
                 {hasPermission(
@@ -606,10 +600,10 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                     {({ open }) => (
                       <>
                         <Disclosure.Button
-                          className={`mt-2 flex w-full items-center justify-between space-x-2 border-gray-700 bg-gray-800 px-4 py-2 text-gray-200 ${
+                          className={`mt-2 flex w-full items-center justify-between space-x-2 bg-gray-800 px-4 py-3 text-gray-100 ${
                             open
-                              ? 'rounded-t-md border-t border-l border-r'
-                              : 'rounded-md border'
+                              ? 'rounded-t-lg'
+                              : 'rounded-lg hover:bg-gray-700'
                           }`}
                         >
                           <div className="flex flex-1 items-center space-x-2 text-lg">
@@ -831,7 +825,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                           // Not sure why this transition is adding a margin without this here
                           style={{ margin: '0px' }}
                         >
-                          <Disclosure.Panel className="w-full rounded-b-md border-b border-l border-r border-gray-700 px-4 pb-2">
+                          <Disclosure.Panel className="w-full rounded-b-lg bg-gray-800 bg-opacity-50 px-4 pb-2">
                             {isSeasonDownloadable && data.mediaInfo && (
                               <div className="flex justify-end pt-4">
                                 <DownloadButton
@@ -1099,7 +1093,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
             <Link href="/tv/[tvId]/cast" as={`/tv/${data.id}/cast`}>
               <a className="slider-title">
                 <span>{intl.formatMessage(messages.cast)}</span>
-                <ArrowRightCircleIcon />
+                <ChevronRightIcon />
               </a>
             </Link>
           </div>

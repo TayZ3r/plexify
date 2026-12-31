@@ -10,10 +10,11 @@ import { Permission, useUser } from '@app/hooks/useUser';
 import globalMessages from '@app/i18n/globalMessages';
 import { withProperties } from '@app/utils/typeHelpers';
 import { Transition } from '@headlessui/react';
-import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { MediaStatus } from '@server/constants/media';
 import type { MediaType } from '@server/models/Search';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
@@ -42,6 +43,7 @@ const TitleCard = ({
   canExpand = false,
 }: TitleCardProps) => {
   const isTouch = useIsTouch();
+  const router = useRouter();
   const intl = useIntl();
   const { hasPermission } = useUser();
   const [isUpdating, setIsUpdating] = useState(false);
@@ -80,6 +82,19 @@ const TitleCard = ({
     { type: 'or' }
   );
 
+  const isRequestable =
+    showRequestButton &&
+    (!currentStatus ||
+      currentStatus === MediaStatus.UNKNOWN ||
+      currentStatus === MediaStatus.DELETED);
+
+  const url =
+    mediaType === 'movie'
+      ? `/movie/${id}`
+      : mediaType === 'collection'
+      ? `/collection/${id}`
+      : `/tv/${id}`;
+
   return (
     <div
       className={canExpand ? 'w-full' : 'w-36 sm:w-36 md:w-44'}
@@ -100,10 +115,8 @@ const TitleCard = ({
         onCancel={closeModal}
       />
       <div
-        className={`relative transform-gpu cursor-default overflow-hidden rounded-xl bg-gray-800 bg-cover outline-none ring-1 transition duration-300 ${
-          showDetail
-            ? 'scale-105 shadow-lg ring-gray-500'
-            : 'scale-100 shadow ring-gray-700'
+        className={`relative transform-gpu cursor-default overflow-hidden rounded-md bg-gray-800 bg-cover ring-1 transition-shadow duration-200 ${
+          showDetail ? 'ring-gray-400' : 'ring-transparent'
         }`}
         style={{
           paddingBottom: '150%',
@@ -114,7 +127,14 @@ const TitleCard = ({
           }
         }}
         onMouseLeave={() => setShowDetail(false)}
-        onClick={() => setShowDetail(true)}
+        onClick={(e) => {
+          if (!isTouch) {
+            setShowDetail(true);
+          } else if (!e.defaultPrevented) {
+            // Without hover, a tap goes straight to the title
+            router.push(url);
+          }
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Enter') {
             setShowDetail(true);
@@ -135,22 +155,7 @@ const TitleCard = ({
             layout="fill"
             objectFit="cover"
           />
-          <div className="absolute left-0 right-0 flex items-center justify-between p-2">
-            <div
-              className={`pointer-events-none z-40 rounded-full border bg-opacity-80 shadow-md ${
-                mediaType === 'movie' || mediaType === 'collection'
-                  ? 'border-blue-500 bg-blue-600'
-                  : 'border-purple-600 bg-purple-600'
-              }`}
-            >
-              <div className="flex h-4 items-center px-2 py-2 text-center text-xs font-medium uppercase tracking-wider text-white sm:h-5">
-                {mediaType === 'movie'
-                  ? intl.formatMessage(globalMessages.movie)
-                  : mediaType === 'collection'
-                  ? intl.formatMessage(globalMessages.collection)
-                  : intl.formatMessage(globalMessages.tvshow)}
-              </div>
-            </div>
+          <div className="absolute left-0 right-0 flex items-center justify-end p-2">
             {currentStatus && currentStatus !== MediaStatus.UNKNOWN && (
               <div className="pointer-events-none z-40 flex items-center">
                 <StatusBadgeMini
@@ -171,14 +176,14 @@ const TitleCard = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="absolute inset-0 z-40 flex items-center justify-center rounded-xl bg-gray-800 bg-opacity-75 text-white">
+            <div className="absolute inset-0 z-40 flex items-center justify-center bg-gray-900 bg-opacity-75 text-white">
               <Spinner className="h-10 w-10" />
             </div>
           </Transition>
 
           <Transition
             as={Fragment}
-            show={!image || showDetail || showRequestModal}
+            show={!image || showDetail || (showRequestModal && !isTouch)}
             enter="transition-opacity"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -186,61 +191,36 @@ const TitleCard = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="absolute inset-0 overflow-hidden rounded-xl">
-              <Link
-                href={
-                  mediaType === 'movie'
-                    ? `/movie/${id}`
-                    : mediaType === 'collection'
-                    ? `/collection/${id}`
-                    : `/tv/${id}`
-                }
-              >
+            <div className="absolute inset-0 overflow-hidden">
+              <Link href={url}>
                 <a
                   className="absolute inset-0 h-full w-full cursor-pointer overflow-hidden text-left"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(45, 55, 72, 0.4) 0%, rgba(45, 55, 72, 0.9) 100%)',
+                      'linear-gradient(180deg, rgba(20, 20, 24, 0.55) 0%, rgba(20, 20, 24, 0.95) 80%)',
                   }}
                 >
                   <div className="flex h-full w-full items-end">
                     <div
-                      className={`px-2 text-white ${
+                      className={`px-3 text-gray-100 ${
                         !showRequestButton ||
                         (currentStatus &&
                           currentStatus !== MediaStatus.UNKNOWN &&
                           currentStatus !== MediaStatus.DELETED)
-                          ? 'pb-2'
-                          : 'pb-11'
+                          ? 'pb-3'
+                          : 'pb-14'
                       }`}
                     >
-                      {year && (
-                        <div className="text-sm font-medium">{year}</div>
-                      )}
-
-                      <h1
-                        className="whitespace-normal text-xl font-bold leading-tight"
-                        style={{
-                          WebkitLineClamp: 3,
-                          display: '-webkit-box',
-                          overflow: 'hidden',
-                          WebkitBoxOrient: 'vertical',
-                          wordBreak: 'break-word',
-                        }}
-                        data-testid="title-card-title"
-                      >
-                        {title}
-                      </h1>
                       <div
-                        className="whitespace-normal text-xs"
+                        className="whitespace-normal text-xs leading-relaxed"
                         style={{
                           WebkitLineClamp:
                             !showRequestButton ||
                             (currentStatus &&
                               currentStatus !== MediaStatus.UNKNOWN &&
                               currentStatus !== MediaStatus.DELETED)
-                              ? 5
-                              : 3,
+                              ? 9
+                              : 7,
                           display: '-webkit-box',
                           overflow: 'hidden',
                           WebkitBoxOrient: 'vertical',
@@ -254,27 +234,62 @@ const TitleCard = ({
                 </a>
               </Link>
 
-              <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 py-2">
-                {showRequestButton &&
-                  (!currentStatus ||
-                    currentStatus === MediaStatus.UNKNOWN ||
-                    currentStatus === MediaStatus.DELETED) && (
-                    <Button
-                      buttonType="primary"
-                      buttonSize="sm"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setShowRequestModal(true);
-                      }}
-                      className="h-7 w-full"
-                    >
-                      <ArrowDownTrayIcon />
-                      <span>{intl.formatMessage(globalMessages.request)}</span>
-                    </Button>
-                  )}
+              <div className="absolute bottom-0 left-0 right-0 flex justify-between p-2">
+                {isRequestable && (
+                  <Button
+                    buttonType="primary"
+                    buttonSize="sm"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setShowRequestModal(true);
+                    }}
+                    className="h-8 w-full"
+                  >
+                    <ArrowDownTrayIcon />
+                    <span>{intl.formatMessage(globalMessages.request)}</span>
+                  </Button>
+                )}
               </div>
             </div>
           </Transition>
+          {isTouch && isRequestable && image && !showDetail && (
+            <button
+              type="button"
+              className="absolute bottom-0 right-0 z-30 p-2"
+              aria-label={`${intl.formatMessage(
+                globalMessages.request
+              )} ${title}`}
+              onClick={(e) => {
+                e.preventDefault();
+                setShowRequestModal(true);
+              }}
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 bg-opacity-80 text-white ring-1 ring-white/20">
+                <PlusIcon className="h-5 w-5" />
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="mt-2 text-sm leading-5">
+        <Link href={url}>
+          <a
+            className="block truncate font-semibold text-white hover:text-indigo-300"
+            title={title}
+            data-testid="title-card-title"
+          >
+            {title}
+          </a>
+        </Link>
+        <div className="flex justify-between text-gray-400">
+          <span>{year}</span>
+          <span>
+            {mediaType === 'movie'
+              ? intl.formatMessage(globalMessages.movie)
+              : mediaType === 'collection'
+              ? intl.formatMessage(globalMessages.collection)
+              : intl.formatMessage(globalMessages.tvshow)}
+          </span>
         </div>
       </div>
     </div>

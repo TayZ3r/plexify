@@ -504,8 +504,8 @@ const UserList = () => {
             </Button>
           </div>
           <div className="mb-2 flex flex-grow lg:mb-0 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-              <BarsArrowDownIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-sm text-gray-100 max-sm:hidden">
+              <BarsArrowDownIcon className="h-5 w-5" />
             </span>
             <select
               id="sort"
@@ -515,7 +515,7 @@ const UserList = () => {
                 router.push(router.pathname);
               }}
               value={currentSort}
-              className="rounded-r-only"
+              className="rounded-r-only max-sm:!rounded-md"
             >
               <option value="created">
                 {intl.formatMessage(messages.sortCreated)}
@@ -533,7 +533,7 @@ const UserList = () => {
       <Table>
         <thead>
           <tr>
-            <Table.TH>
+            <Table.TH className="table-keep">
               {(data.results ?? []).length > 1 && (
                 <input
                   type="checkbox"
@@ -551,10 +551,10 @@ const UserList = () => {
             <Table.TH>{intl.formatMessage(messages.accounttype)}</Table.TH>
             <Table.TH>{intl.formatMessage(messages.role)}</Table.TH>
             <Table.TH>{intl.formatMessage(messages.created)}</Table.TH>
-            <Table.TH className="text-right">
+            <Table.TH className="table-keep ml-auto text-right">
               {(data.results ?? []).length > 1 && (
                 <Button
-                  buttonType="warning"
+                  buttonType="default"
                   onClick={() => setShowBulkEditModal(true)}
                   disabled={selectedUsers.length === 0}
                 >
@@ -568,7 +568,7 @@ const UserList = () => {
         <Table.TBody>
           {data?.results.map((user) => (
             <tr key={`user-list-${user.id}`} data-testid="user-list-row">
-              <Table.TD>
+              <Table.TD className="table-select">
                 {isUserPermsEditable(user.id) && (
                   <input
                     type="checkbox"
@@ -581,7 +581,7 @@ const UserList = () => {
                   />
                 )}
               </Table.TD>
-              <Table.TD>
+              <Table.TD className="table-title">
                 <div className="flex items-center">
                   <Link href={`/users/${user.id}`}>
                     <a className="h-10 w-10 flex-shrink-0">
@@ -609,7 +609,7 @@ const UserList = () => {
                   </div>
                 </div>
               </Table.TD>
-              <Table.TD>
+              <Table.TD data-label={intl.formatMessage(messages.totalrequests)}>
                 {user.id === currentUser?.id ||
                 currentHasPermission(
                   [Permission.MANAGE_REQUESTS, Permission.REQUEST_VIEW],
@@ -624,7 +624,7 @@ const UserList = () => {
                   user.requestCount
                 )}
               </Table.TD>
-              <Table.TD>
+              <Table.TD data-label={intl.formatMessage(messages.accounttype)}>
                 {user.userType === UserType.PLEX ? (
                   <Badge badgeType="warning">
                     {intl.formatMessage(messages.plexuser)}
@@ -635,23 +635,23 @@ const UserList = () => {
                   </Badge>
                 )}
               </Table.TD>
-              <Table.TD>
+              <Table.TD data-label={intl.formatMessage(messages.role)}>
                 {user.id === 1
                   ? intl.formatMessage(messages.owner)
                   : hasPermission(Permission.ADMIN, user.permissions)
                   ? intl.formatMessage(messages.admin)
                   : intl.formatMessage(messages.user)}
               </Table.TD>
-              <Table.TD>
+              <Table.TD data-label={intl.formatMessage(messages.created)}>
                 {intl.formatDate(user.createdAt, {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
                 })}
               </Table.TD>
-              <Table.TD alignText="right">
+              <Table.TD alignText="right" className="table-actions">
                 <Button
-                  buttonType="warning"
+                  buttonType="default"
                   disabled={user.id === 1 && currentUser?.id !== 1}
                   className="mr-2"
                   onClick={() =>
@@ -677,10 +677,10 @@ const UserList = () => {
               </Table.TD>
             </tr>
           ))}
-          <tr className="bg-gray-700">
+          <tr>
             <Table.TD colSpan={8} noPadding>
               <nav
-                className="flex w-screen flex-col items-center space-x-4 space-y-3 px-6 py-3 sm:flex-row sm:space-y-0 lg:w-full"
+                className="flex w-full flex-col items-center space-y-3 py-3 sm:w-screen sm:flex-row sm:space-x-4 sm:space-y-0 sm:px-6 lg:w-full"
                 aria-label="Pagination"
               >
                 <div className="hidden lg:flex lg:flex-1">

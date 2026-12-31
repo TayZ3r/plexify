@@ -77,7 +77,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
       <Transition.Child
         appear
         as="div"
-        className="fixed top-0 bottom-0 left-0 right-0 z-50 flex h-full w-full items-center justify-center bg-gray-800 bg-opacity-70"
+        className="fixed top-0 bottom-0 left-0 right-0 z-50 flex h-full w-full items-end justify-center bg-black bg-opacity-70 sm:items-center"
         enter="transition-opacity duration-300"
         enterFrom="opacity-0"
         enterTo="opacity-100"
@@ -90,7 +90,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           appear
           as={Fragment}
           enter="transition duration-300"
-          enterFrom="opacity-0 scale-75"
+          enterFrom="opacity-0 scale-95"
           enterTo="opacity-100 scale-100"
           leave="transition-opacity duration-300"
           leaveFrom="opacity-100"
@@ -102,18 +102,19 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           </div>
         </Transition>
         <Transition
-          className="hide-scrollbar relative inline-block w-full overflow-auto bg-gray-800 px-4 pt-4 pb-4 text-left align-bottom shadow-xl ring-1 ring-gray-700 transition-all sm:my-8 sm:max-w-3xl sm:rounded-lg sm:align-middle"
+          className="modal-sheet hide-scrollbar relative inline-block w-full overflow-auto bg-gray-800 p-4 text-left align-bottom shadow-2xl transition-all sm:my-8 sm:max-w-3xl sm:rounded-xl sm:border sm:border-gray-700 sm:p-6 sm:align-middle"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-headline"
           style={{
-            maxHeight: 'calc(100% - env(safe-area-inset-top) * 2)',
+            maxHeight:
+              'calc(100% - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom) * 0.5)',
           }}
           appear
           as="div"
           enter="transition duration-300"
-          enterFrom="opacity-0 scale-75"
-          enterTo="opacity-100 scale-100"
+          enterFrom="opacity-0 max-sm:translate-y-16 sm:scale-95"
+          enterTo="opacity-100 max-sm:translate-y-0 sm:scale-100"
           leave="transition-opacity duration-300"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
@@ -133,20 +134,20 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
                 className="absolute inset-0"
                 style={{
                   backgroundImage:
-                    'linear-gradient(180deg, rgba(31, 41, 55, 0.75) 0%, rgba(31, 41, 55, 1) 100%)',
+                    'linear-gradient(180deg, rgba(33, 33, 40, 0.75) 0%, rgba(33, 33, 40, 1) 100%)',
                 }}
               />
             </div>
           )}
-          <div className="relative -mx-4 overflow-x-hidden px-4 pt-0.5 sm:flex sm:items-center">
+          <div className="relative -mx-4 overflow-x-hidden px-4 pt-0.5 sm:-mx-6 sm:flex sm:items-center sm:px-6">
             <div
-              className={`mt-3 truncate text-center text-white sm:mt-0 sm:text-left`}
+              className={`mt-1 truncate text-left text-white sm:mt-0 sm:text-left`}
             >
               {(title || subTitle) && (
                 <div className="flex flex-col space-y-1">
                   {title && (
                     <span
-                      className="text-overseerr truncate pb-0.5 text-2xl font-bold leading-6"
+                      className="truncate pb-0.5 text-xl font-bold leading-7 text-white sm:text-2xl"
                       id="modal-headline"
                       data-testid="modal-title"
                     >
@@ -155,7 +156,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
                   )}
                   {subTitle && (
                     <span
-                      className="truncate text-lg font-semibold leading-6 text-gray-200"
+                      className="truncate text-base font-medium leading-6 text-gray-300"
                       id="modal-headline"
                       data-testid="modal-title"
                     >
@@ -176,7 +177,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
             </div>
           )}
           {(onCancel || onOk || onSecondary || onTertiary) && (
-            <div className="relative mt-5 flex flex-row-reverse justify-center sm:mt-4 sm:justify-start">
+            <div className="modal-actions relative mt-6 flex flex-row-reverse justify-center sm:justify-start">
               {typeof onOk === 'function' && (
                 <Button
                   buttonType={okButtonType}

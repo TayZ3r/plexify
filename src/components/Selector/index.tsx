@@ -362,7 +362,7 @@ export const WatchProviderSelector = ({
                     className={`provider-container relative w-full cursor-pointer rounded-lg p-2 ring-1 ${
                       isActive
                         ? 'bg-gray-600 ring-indigo-500 hover:bg-gray-500'
-                        : 'bg-gray-700 ring-gray-500 hover:bg-gray-600'
+                        : 'bg-gray-700 ring-transparent hover:bg-gray-600'
                     }`}
                     onClick={() => toggleProvider(provider.id)}
                     onKeyDown={(e) => {
@@ -404,7 +404,7 @@ export const WatchProviderSelector = ({
                       className={`provider-container relative w-full cursor-pointer rounded-lg p-2 ring-1 transition ${
                         isActive
                           ? 'bg-gray-600 ring-indigo-500 hover:bg-gray-500'
-                          : 'bg-gray-700 ring-gray-500 hover:bg-gray-600'
+                          : 'bg-gray-700 ring-transparent hover:bg-gray-600'
                       }`}
                       onClick={() => toggleProvider(provider.id)}
                       onKeyDown={(e) => {

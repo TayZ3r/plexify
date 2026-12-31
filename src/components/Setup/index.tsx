@@ -61,6 +61,7 @@ const Setup = () => {
     <div className="relative flex min-h-screen flex-col justify-center bg-gray-900 py-12">
       <PageTitle title={intl.formatMessage(messages.setup)} />
       <ImageFader
+        isDarker
         backgroundImages={
           backdrops?.map(
             (backdrop) => `https://image.tmdb.org/t/p/original${backdrop}`
@@ -71,17 +72,10 @@ const Setup = () => {
         <LanguagePicker />
       </div>
       <div className="relative z-40 px-4 sm:mx-auto sm:w-full sm:max-w-4xl">
-        <img
-          src="/logo_stacked.svg"
-          className="mb-10 max-w-full sm:mx-auto sm:max-w-md"
-          alt="Logo"
-        />
+        <img src="/logo_full.svg" className="mb-10 h-16 w-auto" alt="Logo" />
         <AppDataWarning />
         <nav className="relative z-50">
-          <ul
-            className="divide-y divide-gray-600 rounded-md border border-gray-600 bg-gray-800 bg-opacity-50 md:flex md:divide-y-0"
-            style={{ backdropFilter: 'blur(5px)' }}
-          >
+          <ul className="panel divide-y divide-gray-700 md:flex md:divide-y-0">
             <SetupSteps
               stepNumber={1}
               description={intl.formatMessage(messages.loginwithplex)}
@@ -98,18 +92,17 @@ const Setup = () => {
               stepNumber={3}
               description={intl.formatMessage(messages.configureservices)}
               active={currentStep === 3}
-              isLastStep
             />
           </ul>
         </nav>
-        <div className="mt-10 w-full rounded-md border border-gray-600 bg-gray-800 bg-opacity-50 p-4 text-white">
+        <div className="panel mt-4 w-full p-6 text-white">
           {currentStep === 1 && (
             <LoginWithPlex onComplete={() => setCurrentStep(2)} />
           )}
           {currentStep === 2 && (
             <div>
               <SettingsPlex onComplete={() => setPlexSettingsComplete(true)} />
-              <div className="mt-4 text-sm text-gray-500">
+              <div className="mt-4 text-sm text-gray-400">
                 <span className="mr-2">
                   <Badge>{intl.formatMessage(messages.tip)}</Badge>
                 </span>
@@ -117,7 +110,7 @@ const Setup = () => {
               </div>
               <div className="actions">
                 <div className="flex justify-end">
-                  <span className="ml-3 inline-flex rounded-md shadow-sm">
+                  <span className="ml-3 inline-flex">
                     <Button
                       buttonType="primary"
                       disabled={!plexSettingsComplete}
@@ -135,7 +128,7 @@ const Setup = () => {
               <SettingsServices />
               <div className="actions">
                 <div className="flex justify-end">
-                  <span className="ml-3 inline-flex rounded-md shadow-sm">
+                  <span className="ml-3 inline-flex">
                     <Button
                       buttonType="primary"
                       onClick={() => finishSetup()}

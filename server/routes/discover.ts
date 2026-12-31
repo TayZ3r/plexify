@@ -2,14 +2,17 @@ import PlexTvAPI from '@server/api/plextv';
 import type { SortOptions } from '@server/api/themoviedb';
 import TheMovieDb from '@server/api/themoviedb';
 import type { TmdbKeyword } from '@server/api/themoviedb/interfaces';
-import { MediaType } from '@server/constants/media';
+import { MediaStatus, MediaType } from '@server/constants/media';
 import { getRepository } from '@server/datasource';
 import Media from '@server/entity/Media';
 import { User } from '@server/entity/User';
 import type {
   GenreSliderItem,
+  SpotlightItem,
+  SpotlightResponse,
   WatchlistResponse,
 } from '@server/interfaces/api/discoverInterfaces';
+import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { mapProductionCompany } from '@server/models/Movie';
@@ -23,6 +26,7 @@ import { mapNetwork } from '@server/models/Tv';
 import { isCollection, isMovie, isPerson } from '@server/utils/typeHelpers';
 import { Router } from 'express';
 import { sortBy } from 'lodash';
+import { In } from 'typeorm';
 import { z } from 'zod';
 
 export const createTmdbWithRegionLanguage = (user?: User): TheMovieDb => {
@@ -676,6 +680,136 @@ discoverRoutes.get('/trending', async (req, res, next) => {
     });
   }
 });
+
+// How far back in the library we look for trending titles
+const SPOTLIGHT_POOL = 100;
+const SPOTLIGHT_SIZE = 10;
+const SPOTLIGHT_TRENDING_PAGES = 5;
+
+/**
+ * Recent additions to the library that are currently trending. When too few of
+ * them are, the list is completed with the newest additions, provided the user
+ * is allowed to see what was recently added.
+ */
+discoverRoutes.get<Record<string, never>, SpotlightResponse>(
+  '/spotlight',
+  async (req, res, next) => {
+    const tmdb = createTmdbWithRegionLanguage(req.user);
+    const language = (req.query.language as string) ?? req.locale;
+
+    try {
+      const recentMedia = await getRepository(Media).find({
+        where: {
+          status: In([MediaStatus.AVAILABLE, MediaStatus.PARTIALLY_AVAILABLE]),
+        },
+        order: { mediaAddedAt: 'DESC' },
+        take: SPOTLIGHT_POOL,
+      });
+
+      if (!recentMedia.length) {
+        return res.status(200).json({ results: [] });
+      }
+
+      const trendingPages = await Promise.all(
+        [...Array(SPOTLIGHT_TRENDING_PAGES)].map((_page, index) =>
+          tmdb
+            .getAllTrending({ page: index + 1, language })
+            .then((data) => data.results)
+            .catch(() => [])
+        )
+      );
+      const trendingRanks = new Map<string, number>();
+
+      trendingPages.flat().forEach((result, index) => {
+        const key = `${result.media_type}-${result.id}`;
+
+        if (!trendingRanks.has(key)) {
+          trendingRanks.set(key, index);
+        }
+      });
+
+      const getRank = (media: Media) =>
+        trendingRanks.get(`${media.mediaType}-${media.tmdbId}`);
+
+      const trending = sortBy(
+        recentMedia.filter((media) => getRank(media) !== undefined),
+        getRank
+      );
+      const canViewRecent = req.user?.hasPermission(
+        [Permission.MANAGE_REQUESTS, Permission.RECENT_VIEW],
+        { type: 'or' }
+      );
+      const selection = [
+        ...trending,
+        ...(canViewRecent
+          ? recentMedia.filter((media) => getRank(media) === undefined)
+          : []),
+      ].slice(0, SPOTLIGHT_SIZE);
+
+      const items = await Promise.all(
+        selection.map(async (media): Promise<SpotlightItem | undefined> => {
+          try {
+            const isTrending = getRank(media) !== undefined;
+
+            if (media.mediaType === MediaType.MOVIE) {
+              const movie = await tmdb.getMovie({
+                movieId: media.tmdbId,
+                language,
+              });
+
+              return {
+                id: movie.id,
+                mediaType: 'movie',
+                title: movie.title,
+                year: movie.release_date?.slice(0, 4),
+                genres: movie.genres.map((genre) => genre.name),
+                posterPath: movie.poster_path,
+                backdropPath: movie.backdrop_path,
+                voteAverage: movie.vote_average,
+                voteCount: movie.vote_count,
+                trending: isTrending,
+              };
+            }
+
+            const tv = await tmdb.getTvShow({ tvId: media.tmdbId, language });
+
+            return {
+              id: tv.id,
+              mediaType: 'tv',
+              title: tv.name,
+              year: tv.first_air_date?.slice(0, 4),
+              genres: tv.genres.map((genre) => genre.name),
+              posterPath: tv.poster_path,
+              backdropPath: tv.backdrop_path,
+              voteAverage: tv.vote_average,
+              voteCount: tv.vote_count,
+              trending: isTrending,
+            };
+          } catch (e) {
+            // One title missing from TMDB should not empty the whole list
+            return undefined;
+          }
+        })
+      );
+
+      return res.status(200).json({
+        results: items.filter(
+          (item): item is SpotlightItem =>
+            !!item && !!(item.posterPath || item.backdropPath)
+        ),
+      });
+    } catch (e) {
+      logger.debug('Something went wrong retrieving spotlight items', {
+        label: 'API',
+        errorMessage: e.message,
+      });
+      return next({
+        status: 500,
+        message: 'Unable to retrieve spotlight items.',
+      });
+    }
+  }
+);
 
 discoverRoutes.get<{ keywordId: string }>(
   '/keyword/:keywordId/movies',

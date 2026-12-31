@@ -8,9 +8,9 @@ interface LibraryItemProps {
 
 const LibraryItem = ({ isEnabled, name, onToggle }: LibraryItemProps) => {
   return (
-    <li className="col-span-1 flex rounded-md shadow-sm">
-      <div className="flex flex-1 items-center justify-between truncate rounded-md border-t border-b border-r border-gray-700 bg-gray-600">
-        <div className="flex-1 cursor-default truncate px-4 py-6 text-sm leading-5">
+    <li className="col-span-1 flex">
+      <div className="flex flex-1 items-center justify-between truncate rounded-lg bg-gray-800">
+        <div className="flex-1 cursor-default truncate px-4 py-4 text-sm leading-5">
           {name}
         </div>
         <div className="flex-shrink-0 pr-2">
@@ -25,8 +25,8 @@ const LibraryItem = ({ isEnabled, name, onToggle }: LibraryItemProps) => {
               }
             }}
             className={`${
-              isEnabled ? 'bg-indigo-600' : 'bg-gray-700'
-            } relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring`}
+              isEnabled ? 'bg-indigo-600' : 'bg-gray-600'
+            } relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out`}
           >
             <span
               aria-hidden="true"

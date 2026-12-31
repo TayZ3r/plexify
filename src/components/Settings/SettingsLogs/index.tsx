@@ -251,7 +251,7 @@ const SettingsLogs = () => {
         </p>
         <div className="mt-2 flex flex-grow flex-col sm:flex-grow-0 sm:flex-row sm:justify-end">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 md:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-sm text-gray-100">
               <MagnifyingGlassIcon className="h-6 w-6" />
             </span>
             <input
@@ -275,8 +275,8 @@ const SettingsLogs = () => {
               </span>
             </Button>
             <div className="flex flex-grow">
-              <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-                <FunnelIcon className="h-6 w-6" />
+              <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-600 bg-gray-700 px-3 text-sm text-gray-100">
+                <FunnelIcon className="h-5 w-5" />
               </span>
               <select
                 id="filter"
@@ -353,8 +353,10 @@ const SettingsLogs = () => {
                     <Table.TD className="text-gray-300">
                       {row.label ?? ''}
                     </Table.TD>
-                    <Table.TD className="text-gray-300">{row.message}</Table.TD>
-                    <Table.TD className="-m-1 flex flex-wrap items-center justify-end">
+                    <Table.TD className="text-gray-300 max-sm:basis-full">
+                      {row.message}
+                    </Table.TD>
+                    <Table.TD className="table-actions -m-1 flex flex-wrap items-center justify-end">
                       {row.data && (
                         <Tooltip
                           content={intl.formatMessage(messages.viewdetails)}
@@ -392,7 +394,7 @@ const SettingsLogs = () => {
             {data?.results.length === 0 && (
               <tr className="relative h-24 p-2 text-white">
                 <Table.TD colSpan={5} noPadding>
-                  <div className="flex w-screen flex-col items-center justify-center p-6 md:w-full">
+                  <div className="flex w-full flex-col items-center justify-center p-6 sm:w-screen md:w-full">
                     <span className="text-base">
                       {intl.formatMessage(globalMessages.noresults)}
                     </span>
@@ -411,10 +413,10 @@ const SettingsLogs = () => {
                 </Table.TD>
               </tr>
             )}
-            <tr className="bg-gray-700">
+            <tr>
               <Table.TD colSpan={5} noPadding>
                 <nav
-                  className="flex w-screen flex-col items-center space-x-4 space-y-3 px-6 py-3 sm:flex-row sm:space-y-0 md:w-full"
+                  className="flex w-full flex-col items-center space-y-3 py-3 sm:w-screen sm:flex-row sm:space-x-4 sm:space-y-0 sm:px-6 md:w-full"
                   aria-label="Pagination"
                 >
                   <div className="hidden lg:flex lg:flex-1">

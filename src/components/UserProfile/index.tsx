@@ -8,7 +8,7 @@ import TmdbTitleCard from '@app/components/TitleCard/TmdbTitleCard';
 import ProfileHeader from '@app/components/UserProfile/ProfileHeader';
 import { Permission, UserType, useUser } from '@app/hooks/useUser';
 import Error from '@app/pages/_error';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/outline';
+import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import type { WatchlistResponse } from '@server/interfaces/api/discoverInterfaces';
 import type {
   QuotaResponse,
@@ -121,7 +121,7 @@ const UserProfile = () => {
     <>
       <PageTitle title={user.displayName} />
       {Object.keys(availableTitles).length > 0 && (
-        <div className="absolute left-0 right-0 -top-16 z-0 h-96">
+        <div className="absolute left-0 right-0 -top-16 z-0 h-96 opacity-60">
           <ImageFader
             key={user.id}
             isDarker
@@ -143,9 +143,9 @@ const UserProfile = () => {
             { type: 'and' }
           )) && (
           <div className="relative z-40">
-            <dl className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <div className="overflow-hidden rounded-lg bg-gray-800 bg-opacity-50 px-4 py-5 shadow ring-1 ring-gray-700 sm:p-6">
-                <dt className="truncate text-sm font-bold text-gray-300">
+            <dl className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div className="overflow-hidden rounded-lg bg-gray-800 p-5">
+                <dt className="truncate text-sm text-gray-300">
                   {intl.formatMessage(messages.totalrequests)}
                 </dt>
                 <dd className="mt-1 text-3xl font-semibold text-white">
@@ -161,15 +161,13 @@ const UserProfile = () => {
                 </dd>
               </div>
               <div
-                className={`overflow-hidden rounded-lg bg-gray-800 bg-opacity-50 px-4 py-5 shadow ring-1 ${
-                  quota.movie.restricted
-                    ? 'bg-gradient-to-t from-red-900 to-transparent ring-red-500'
-                    : 'ring-gray-700'
-                } sm:p-6`}
+                className={`overflow-hidden rounded-lg p-5 ${
+                  quota.movie.restricted ? 'bg-red-900' : 'bg-gray-800'
+                }`}
               >
                 <dt
-                  className={`truncate text-sm font-bold ${
-                    quota.movie.restricted ? 'text-red-500' : 'text-gray-300'
+                  className={`truncate text-sm ${
+                    quota.movie.restricted ? 'text-red-200' : 'text-gray-300'
                   }`}
                 >
                   {quota.movie.limit
@@ -181,7 +179,7 @@ const UserProfile = () => {
                 </dt>
                 <dd
                   className={`mt-1 flex items-center text-sm ${
-                    quota.movie.restricted ? 'text-red-500' : 'text-white'
+                    quota.movie.restricted ? 'text-red-200' : 'text-white'
                   }`}
                 >
                   {quota.movie.limit ? (
@@ -216,15 +214,13 @@ const UserProfile = () => {
                 </dd>
               </div>
               <div
-                className={`overflow-hidden rounded-lg bg-gray-800 bg-opacity-50 px-4 py-5 shadow ring-1 ${
-                  quota.tv.restricted
-                    ? 'bg-gradient-to-t from-red-900 to-transparent ring-red-500'
-                    : 'ring-gray-700'
-                } sm:p-6`}
+                className={`overflow-hidden rounded-lg p-5 ${
+                  quota.tv.restricted ? 'bg-red-900' : 'bg-gray-800'
+                }`}
               >
                 <dt
-                  className={`truncate text-sm font-bold ${
-                    quota.tv.restricted ? 'text-red-500' : 'text-gray-300'
+                  className={`truncate text-sm ${
+                    quota.tv.restricted ? 'text-red-200' : 'text-gray-300'
                   }`}
                 >
                   {quota.tv.limit
@@ -236,7 +232,7 @@ const UserProfile = () => {
                 </dt>
                 <dd
                   className={`mt-1 flex items-center text-sm ${
-                    quota.tv.restricted ? 'text-red-500' : 'text-white'
+                    quota.tv.restricted ? 'text-red-200' : 'text-white'
                   }`}
                 >
                   {quota.tv.limit ? (
@@ -291,7 +287,7 @@ const UserProfile = () => {
               >
                 <a className="slider-title">
                   <span>{intl.formatMessage(messages.recentrequests)}</span>
-                  <ArrowRightCircleIcon />
+                  <ChevronRightIcon />
                 </a>
               </Link>
             </div>
@@ -332,7 +328,7 @@ const UserProfile = () => {
               >
                 <a className="slider-title">
                   <span>{intl.formatMessage(messages.plexwatchlist)}</span>
-                  <ArrowRightCircleIcon />
+                  <ChevronRightIcon />
                 </a>
               </Link>
             </div>

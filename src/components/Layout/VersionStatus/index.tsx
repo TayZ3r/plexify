@@ -49,18 +49,18 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
         }}
         role="button"
         tabIndex={0}
-        className={`mx-2 flex items-center rounded-lg p-2 text-xs ring-1 ring-gray-700 transition duration-300 ${
+        className={`flex items-center rounded-md px-3 py-2 text-xs transition-colors ${
           data.updateAvailable
             ? 'bg-yellow-500 text-white hover:bg-yellow-400'
-            : 'bg-gray-900 text-gray-300 hover:bg-gray-800'
+            : 'text-gray-400 hover:bg-gray-700 hover:text-white'
         }`}
       >
         {data.commitTag === 'local' ? (
-          <CodeBracketIcon className="h-6 w-6" />
+          <CodeBracketIcon className="h-5 w-5" />
         ) : data.version.startsWith('develop-') ? (
-          <BeakerIcon className="h-6 w-6" />
+          <BeakerIcon className="h-5 w-5" />
         ) : (
-          <ServerIcon className="h-6 w-6" />
+          <ServerIcon className="h-5 w-5" />
         )}
         <div className="flex min-w-0 flex-1 flex-col truncate px-2 last:pr-0">
           <span className="font-bold">{versionStream}</span>
@@ -80,7 +80,7 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
             )}
           </span>
         </div>
-        {data.updateAvailable && <ArrowUpCircleIcon className="h-6 w-6" />}
+        {data.updateAvailable && <ArrowUpCircleIcon className="h-5 w-5" />}
       </a>
     </Link>
   );

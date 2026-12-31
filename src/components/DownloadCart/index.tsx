@@ -89,6 +89,39 @@ const startDownload = (file: DownloadFile) => {
   document.body.removeChild(link);
 };
 
+interface DownloadCartButtonProps {
+  className: string;
+}
+
+export const DownloadCartButton = ({ className }: DownloadCartButtonProps) => {
+  const intl = useIntl();
+  const { hasPermission } = useUser();
+  const { items, setOpen } = useDownloadCart();
+  const canDownload = hasPermission(Permission.DOWNLOAD);
+  const { data } = useSWR<DownloadListResponse>(
+    canDownload ? '/api/v1/download' : null
+  );
+
+  if (!canDownload || (!items.length && !data?.downloads.length)) {
+    return null;
+  }
+
+  return (
+    <button
+      className={className}
+      aria-label={intl.formatMessage(messages.opendownloads)}
+      onClick={() => setOpen(true)}
+    >
+      <ArrowDownTrayIcon className="h-6 w-6" />
+      {items.length > 0 && (
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-white px-1 text-xs font-bold tabular-nums text-gray-900 sm:h-6 sm:min-w-[1.5rem]">
+          {items.length}
+        </span>
+      )}
+    </button>
+  );
+};
+
 const DownloadCart = () => {
   const intl = useIntl();
   const { addToast } = useToasts();
@@ -170,20 +203,8 @@ const DownloadCart = () => {
 
   return (
     <>
-      {(items.length > 0 || !!data?.downloads.length) && (
-        <button
-          className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-indigo-500 bg-indigo-600 text-white shadow-lg transition hover:bg-indigo-500 focus:outline-none sm:bottom-6 sm:right-6"
-          aria-label={intl.formatMessage(messages.opendownloads)}
-          onClick={() => setOpen(true)}
-        >
-          <ArrowDownTrayIcon className="h-7 w-7" />
-          {items.length > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold">
-              {items.length}
-            </span>
-          )}
-        </button>
-      )}
+      {/* Phones open the cart from the header instead */}
+      <DownloadCartButton className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-white shadow-xl transition-colors hover:bg-indigo-500 sm:flex" />
       <SlideOver
         show={isOpen}
         title={intl.formatMessage(messages.downloads)}
@@ -211,7 +232,7 @@ const DownloadCart = () => {
                 {items.map((item) => (
                   <li
                     key={item.key}
-                    className="flex items-center space-x-3 rounded-md border border-gray-700 bg-gray-800 p-2"
+                    className="flex items-center space-x-3 rounded-lg bg-gray-700 bg-opacity-50 p-2"
                   >
                     <div className="relative h-16 w-11 flex-shrink-0 overflow-hidden rounded">
                       <CachedImage
@@ -275,7 +296,7 @@ const DownloadCart = () => {
                 </Button>
               </div>
               {mobileStore && (
-                <div className="rounded-md border border-gray-700 bg-gray-800 p-3 text-sm text-gray-300">
+                <div className="rounded-lg bg-gray-700 bg-opacity-50 p-3 text-sm text-gray-300">
                   <p>{intl.formatMessage(messages.vlcadvice)}</p>
                   <a
                     href={VLC_STORE_LINKS[mobileStore].url}
